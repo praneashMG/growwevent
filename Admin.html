@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Groww Events</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="Groww Events Admin Dashboard - Manage your events, clients, and analytics.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="admin dashboard, event management, analytics, clients, events">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'fade-in': 'fadeIn 0.3s ease-out'
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        tilt: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Import all custom styles from your homepage */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        /* Dashboard Card Design */
+        .dashboard-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dashboard-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+            opacity: 0.8;
+        }
+        
+        /* Stats Card */
+        .stats-card {
+            border-radius: 12px;
+            padding: 1.5rem;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .dark .stats-card {
+            background: #262626;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Geometric Background Pattern */
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.08) 0%, transparent 55%);
+        }
+        
+        .dark .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.12) 0%, transparent 55%);
+        }
+        
+       /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+         /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* Admin Logout Button */
+        .logout-btn {
+            background: #EF4444;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+        
+        .logout-btn:hover {
+            background: #DC2626;
+            transform: translateY(-2px);
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .status-badge.active {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .dark .status-badge.active {
+            background: #064E3B;
+            color: #A7F3D0;
+        }
+        
+        .status-badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .dark .status-badge.pending {
+            background: #78350F;
+            color: #FCD34D;
+        }
+        
+        .status-badge.completed {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+        
+        .dark .status-badge.completed {
+            background: #1E3A8A;
+            color: #93C5FD;
+        }
+        
+        .status-badge.cancelled {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .dark .status-badge.cancelled {
+            background: #7F1D1D;
+            color: #FCA5A5;
+        }
+        
+        /* Hero Card */
+        .hero-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(224, 122, 95, 0.15);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .hero-card {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: #E07A5F;
+        }
+        
+        /* Recent Activity Card */
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+        
+        .activity-item:hover {
+            background: #F9FAFB;
+        }
+        
+        .dark .activity-item:hover {
+            background: #374151;
+        }
+        
+        .activity-item.completed {
+            border-left: 4px solid #10B981;
+        }
+        
+        .activity-item.pending {
+            border-left: 4px solid #F59E0B;
+        }
+        
+        .activity-item.new {
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .activity-item.cancelled {
+            border-left: 4px solid #EF4444;
+        }
+        
+        /* Graph Container */
+        .graph-container {
+            height: 300px;
+            position: relative;
+            width: 100%;
+        }
+        
+        /* NEW: Dashboard Layout - EXACTLY LIKE CLIENT DASHBOARD */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #E5E5E5;
+            padding: 2rem 0;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 40;
+            transition: all 0.3s ease;
+            transform: translateX(-100%);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar.active {
+            transform: translateX(0);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .sidebar {
+            background: #262626;
+            border-right-color: #404040;
+        }
+        
+        .sidebar-header {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid #E5E5E5;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .dark .sidebar-header {
+            border-bottom-color: #404040;
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #E07A5F;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .sidebar-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .sidebar-logo-text span:first-child {
+            color: #3D405B;
+        }
+        
+        .dark .sidebar-logo-text span:first-child {
+            color: #E5E5E5;
+        }
+        
+        .sidebar-logo-text span:last-child {
+            color: #E07A5F;
+        }
+        
+        /* Control buttons section in sidebar - EXACTLY LIKE CLIENT DASHBOARD */
+        .sidebar-controls {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #E5E5E5;
+            flex-shrink: 0;
+        }
+        
+        .dark .sidebar-controls {
+            border-bottom-color: #404040;
+        }
+        
+        .sidebar-controls h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6B7280;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+        
+        .dark .sidebar-controls h3 {
+            color: #9CA3AF;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .control-btn {
+            width: 100%;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #E5E5E5;
+            color: #4B5563;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .dark .control-btn {
+            background: #262626;
+            border-color: #404040;
+            color: #D1D5DB;
+        }
+        
+        .control-btn:hover {
+            background: #F3F4F6;
+            border-color: #D1D5DB;
+        }
+        
+        .dark .control-btn:hover {
+            background: #374151;
+            border-color: #6B7280;
+        }
+        
+        .home-btn {
+            background: #E07A5F;
+            color: white;
+            border: none;
+        }
+        
+        .home-btn:hover {
+            background: #D1664A;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 2rem;
+            padding: 0 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-section h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6B7280;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+        
+        .dark .sidebar-section h3 {
+            color: #9CA3AF;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            color: #4B5563;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .dark .nav-item {
+            color: #D1D5DB;
+        }
+        
+        .nav-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+        }
+        
+        .dark .nav-item:hover {
+            background: #374151;
+        }
+        
+        .nav-item.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .nav-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        [dir="rtl"] .nav-item i {
+            margin-right: 0;
+            margin-left: 0.75rem;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E5E5E5;
+        }
+        
+        .dark .main-header {
+            border-bottom-color: #404040;
+        }
+        
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3D405B;
+            margin-bottom: 0.25rem;
+        }
+        
+        .dark .header-title h1 {
+            color: #E5E5E5;
+        }
+        
+        .header-title p {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+        
+        .dark .header-title p {
+            color: #9CA3AF;
+        }
+        
+        /* Mobile hamburger button - EXACTLY LIKE CLIENT DASHBOARD */
+        .mobile-hamburger {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #E07A5F;
+            color: white;
+            border: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .mobile-hamburger:hover {
+            background: #D1664A;
+        }
+        
+        .mobile-hamburger.active {
+            background: #81B29A;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 5px solid #E07A5F;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .dark .stat-card {
+            background: #262626;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card:nth-child(2) {
+            border-left-color: #81B29A;
+        }
+        
+        .stat-card:nth-child(3) {
+            border-left-color: #3D405B;
+        }
+        
+        .stat-card:nth-child(4) {
+            border-left-color: #6D6875;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-card:nth-child(1) .stat-icon {
+            background: rgba(224, 122, 95, 0.1);
+            color: #E07A5F;
+        }
+        
+        .stat-card:nth-child(2) .stat-icon {
+            background: rgba(6, 181, 99, 0.33);
+            color: #81B29A;
+        }
+        
+        .stat-card:nth-child(3) .stat-icon {
+            background: rgba(61, 64, 91, 0.1);
+            color: #3D405B;
+        }
+        
+        .stat-card:nth-child(4) .stat-icon {
+            background: rgba(109, 104, 117, 0.1);
+            color: #6D6875;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3D405B;
+            margin-bottom: 0.25rem;
+        }
+        
+        .dark .stat-value {
+            color: #E5E5E5;
+        }
+        
+        .stat-label {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+        
+        .dark .stat-label {
+            color: #9CA3AF;
+        }
+        
+        .stat-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .stat-change.positive {
+            color: #10B981;
+        }
+        
+        .stat-change.negative {
+            color: #EF4444;
+        }
+        
+        /* Overlay for mobile sidebar - EXACTLY LIKE CLIENT DASHBOARD */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 30;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Make the last sections stick to bottom */
+        .sidebar-section:last-of-type {
+            margin-top: auto;
+            margin-bottom: 2rem;
+        }
+        
+        /* Desktop Responsive Styles - EXACTLY LIKE CLIENT DASHBOARD */
+        @media (min-width: 1025px) {
+            .sidebar {
+                transform: translateX(0);
+                box-shadow: none;
+            }
+            
+            .main-content {
+                margin-left: 280px;
+                width: calc(100% - 280px);
+            }
+            
+            /* Desktop header layout */
+            .main-header {
+                align-items: center;
+            }
+            
+            /* Hide sidebar controls on desktop (they're in header) */
+            .sidebar-controls {
+                display: none;
+            }
+            
+            /* Header controls wrapper for desktop - EXACTLY LIKE CLIENT DASHBOARD */
+            .header-controls-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .header-controls-wrapper .controls-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .header-controls-wrapper .control-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: white;
+                border: 1px solid #E5E5E5;
+                color: #4B5563;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            
+            .dark .header-controls-wrapper .control-btn {
+                background: #262626;
+                border-color: #404040;
+                color: #D1D5DB;
+            }
+            
+            .header-controls-wrapper .control-btn:hover {
+                background: #F3F4F6;
+                border-color: #D1D5DB;
+            }
+            
+            .dark .header-controls-wrapper .control-btn:hover {
+                background: #374151;
+                border-color: #6B7280;
+            }
+            
+            .header-controls-wrapper .home-btn {
+                background: #E07A5F;
+                color: white;
+                border: none;
+            }
+            
+            .header-controls-wrapper .home-btn:hover {
+                background: #D1664A;
+            }
+        }
+        
+        /* Tablet and Mobile Responsive Styles - EXACTLY LIKE CLIENT DASHBOARD */
+        @media (max-width: 1024px) {
+            .mobile-hamburger {
+                display: flex;
+            }
+            
+            /* Adjust header spacing for hamburger only */
+            .main-header {
+                padding-top: 0;
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-title h1 {
+                font-size: 1.75rem;
+            }
+            
+            /* Table responsive */
+            .data-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .data-table thead th {
+                min-width: 120px;
+            }
+            
+            /* Hide header controls on mobile */
+            .header-controls-wrapper {
+                display: none;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem 1rem;
+            }
+            
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header-title p {
+                font-size: 0.875rem;
+            }
+            
+            /* Adjust header layout for mobile */
+            .main-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            
+            /* Smaller hamburger button on mobile */
+            .mobile-hamburger {
+                width: 36px;
+                height: 36px;
+            }
+            
+            /* Charts grid on mobile */
+            .grid-cols-1.lg\\:grid-cols-2 > * {
+                width: 100%;
+            }
+        }
+        
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .header-title h1 {
+                font-size: 1.25rem;
+            }
+            
+            .header-title p {
+                font-size: 0.75rem;
+            }
+            
+            .mobile-hamburger {
+                width: 32px;
+                height: 32px;
+                font-size: 0.875rem;
+            }
+            
+            .controls-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Hidden content sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        /* Table styling for All Events */
+        .events-table-container {
+            overflow-x: auto;
+        }
+        
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .events-table th,
+        .events-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #E5E5E5;
+        }
+        
+        .dark .events-table th,
+        .dark .events-table td {
+            border-bottom-color: #404040;
+        }
+        
+        .events-table th {
+            font-weight: 600;
+            background: #F9FAFB;
+        }
+        
+        .dark .events-table th {
+            background: #374151;
+        }
+        
+        .events-table tr:hover {
+            background: #F9FAFB;
+        }
+        
+        .dark .events-table tr:hover {
+            background: #374151;
+        }
+        
+        /* Create Event Form */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #3D405B;
+        }
+        
+        .dark .form-label {
+            color: #E5E5E5;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            background: white;
+            color: #3D405B;
+            font-size: 1rem;
+        }
+        
+        .dark .form-input {
+            background: #262626;
+            border-color: #404040;
+            color: #E5E5E5;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #E07A5F;
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .submit-btn {
+            background: #E07A5F;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        
+        .cancel-btn {
+            background: #6B7280;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cancel-btn:hover {
+            background: #4B5563;
+        }
+        
+        /* Orders styling */
+        .orders-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .order-summary-card {
+            background: #F9FAFB;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .dark .order-summary-card {
+            background: #374151;
+        }
+        
+        .order-summary-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E07A5F;
+            margin-bottom: 0.5rem;
+        }
+        
+        .order-summary-card p {
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+        
+        .dark .order-summary-card p {
+            color: #9CA3AF;
+        }
+        
+        /* Search and filter bar */
+        .search-filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            background: white;
+            color: #3D405B;
+            font-size: 0.875rem;
+        }
+        
+        .dark .filter-select {
+            background: #262626;
+            border-color: #404040;
+            color: #E5E5E5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3B82F6;
+        }
+        
+        .edit-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+        
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+        
+        .view-btn {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+        
+        .view-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Dashboard Container - EXACTLY LIKE CLIENT DASHBOARD -->
+    <div class="dashboard-container">
+        <!-- Sidebar Overlay (for mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <!-- Check if it's wrapped in a link -->
+                    <a href="index.html">
+                        <div class="sidebar-logo-text">
+                            <span style="margin-right: 10px;">Groww</span><span>Events</span> 
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="text-center">
+                    <h2 class="text-xl font-bold text-slate dark:text-white mb-1">Admin Dashboard</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Welcome back, Admin</p>
+                </div>
+            </div>
+            
+            <!-- Control Buttons Inside Sidebar - EXACTLY LIKE CLIENT DASHBOARD -->
+            <div class="sidebar-controls">
+                <h3>Quick Controls</h3>
+                <div class="controls-grid">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="control-btn" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun hidden"></i>
+                    </button>
+                    
+                    <!-- RTL/LTR Toggle -->
+                    <button id="rtl-toggle" class="control-btn" title="Toggle RTL/LTR">
+                        ⇄
+                    </button>
+                    
+                    <!-- Extra Button (Optional) -->
+                    <button class="control-btn" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Navigation -->
+            <div class="sidebar-section">
+                <h3>Dashboard</h3>
+                <div class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Overview</span>
+                </div>
+            </div>
+            
+            <!-- Events Management -->
+            <div class="sidebar-section">
+                <h3>Events</h3>
+                <div class="nav-item" data-section="all-events">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>All Events</span>
+                </div>
+                <div class="nav-item" data-section="create-event">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create Event</span>
+                </div>
+                <div class="nav-item" data-section="orders">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Orders</span>
+                </div>
+            </div>
+            
+            <!-- Logout -->
+            <div class="sidebar-section mt-4">
+                <button id="logout-btn" class="nav-item w-full text-left" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header with Quick Controls EXACTLY LIKE CLIENT DASHBOARD -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-subtitle">Monitor your events, revenue, and customer activity</p>
+                </div>
+                
+                <!-- Header Controls Wrapper (Desktop only - EXACTLY LIKE CLIENT PAGE) -->
+                <div class="header-controls-wrapper">
+                    <div class="controls-grid">
+                        <!-- Theme Toggle -->
+                        <button id="theme-toggle-desktop" class="control-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        
+                        <!-- RTL/LTR Toggle -->
+                        <button id="rtl-toggle-desktop" class="control-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                        
+                        <!-- Extra Button (Optional) -->
+                        <button class="control-btn" title="Refresh" onclick="location.reload()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile Hamburger Button Only -->
+                <button id="mobile-hamburger" class="mobile-hamburger" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </header>
+            
+            <!-- Overview Section (Default) -->
+            <div id="overview-section" class="content-section active">
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">247</div>
+                                <div class="stat-label">Total Events</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            12% from last month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">156</div>
+                                <div class="stat-label">Active Customers</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-glass-cheers text-white text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            8% from last month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">$42.8K</div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            23% from last month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">94%</div>
+                                <div class="stat-label">Satisfaction Rate</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            3% from last month
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Revenue Chart -->
+                    <div class="dashboard-card p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-slate dark:text-white">Revenue Overview</h2>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-sm bg-terracotta/10 text-terracotta rounded-lg">Monthly</button>
+                                <button class="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg">Yearly</button>
+                            </div>
+                        </div>
+                        <div class="graph-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Event Types Chart -->
+                    <div class="dashboard-card p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-slate dark:text-white">Event Distribution</h2>
+                            <span class="text-terracotta font-medium">Last 30 Days</span>
+                        </div>
+                        <div class="graph-container">
+                            <canvas id="eventTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Events Table -->
+                <div class="dashboard-card p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate dark:text-white">Recent Orders</h2>
+                        <a href="#" class="text-terracotta hover:text-terracotta/80 font-medium">
+                            View All <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full">
+                            <thead>
+                                <tr>
+                                    <th class="text-left py-3 px-4">Order ID</th>
+                                    <th class="text-left py-3 px-4">Customer</th>
+                                    <th class="text-left py-3 px-4">Event</th>
+                                    <th class="text-left py-3 px-4">Date</th>
+                                    <th class="text-left py-3 px-4">Amount</th>
+                                    <th class="text-left py-3 px-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100 dark:border-gray-800">
+                                    <td class="py-4 px-4 font-medium">#EVT-2023-045</td>
+                                    <td class="py-4 px-4">John Smith</td>
+                                    <td class="py-4 px-4">Tech Summit 2023</td>
+                                    <td class="py-4 px-4">Nov 15, 2023</td>
+                                    <td class="py-4 px-4 font-bold">$2,450</td>
+                                    <td class="py-4 px-4"><span class="status-badge active">Completed</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-100 dark:border-gray-800">
+                                    <td class="py-4 px-4 font-medium">#EVT-2023-046</td>
+                                    <td class="py-4 px-4">Sarah Johnson</td>
+                                    <td class="py-4 px-4">Winter Gala</td>
+                                    <td class="py-4 px-4">Dec 20, 2023</td>
+                                    <td class="py-4 px-4 font-bold">$3,200</td>
+                                    <td class="py-4 px-4"><span class="status-badge pending">Pending</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-100 dark:border-gray-800">
+                                    <td class="py-4 px-4 font-medium">#EVT-2023-047</td>
+                                    <td class="py-4 px-4">Michael Brown</td>
+                                    <td class="py-4 px-4">Product Launch</td>
+                                    <td class="py-4 px-4">Oct 28, 2023</td>
+                                    <td class="py-4 px-4 font-bold">$1,850</td>
+                                    <td class="py-4 px-4"><span class="status-badge completed">Paid</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-100 dark:border-gray-800">
+                                    <td class="py-4 px-4 font-medium">#EVT-2023-048</td>
+                                    <td class="py-4 px-4">Lisa Anderson</td>
+                                    <td class="py-4 px-4">Annual Conference</td>
+                                    <td class="py-4 px-4">Jan 12, 2024</td>
+                                    <td class="py-4 px-4 font-bold">$4,500</td>
+                                    <td class="py-4 px-4"><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">#EVT-2023-049</td>
+                                    <td class="py-4 px-4">Robert Williams</td>
+                                    <td class="py-4 px-4">Charity Dinner</td>
+                                    <td class="py-4 px-4">Sep 30, 2023</td>
+                                    <td class="py-4 px-4 font-bold">$1,200</td>
+                                    <td class="py-4 px-4"><span class="status-badge cancelled">Cancelled</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity & System Status -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card p-6">
+                        <h2 class="text-2xl font-bold text-slate dark:text-white mb-6">Recent Activity</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="activity-item completed">
+                                <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-check-circle text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Event completed successfully</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-400">"Tech Summit 2023" was marked as completed</div>
+                                    <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">2 hours ago</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item pending">
+                                <div class="w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-yellow-600 dark:text-yellow-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Payment pending</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-400">Invoice #INV-2023-045 is awaiting payment</div>
+                                    <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">5 hours ago</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item new">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-user-plus text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium">New customer registered</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-400">Sarah Johnson signed up for premium package</div>
+                                    <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">Yesterday, 3:45 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+                            <button class="w-full py-2 text-center text-terracotta hover:text-terracotta/80 font-medium">
+                                <i class="fas fa-chevron-down mr-2"></i>
+                                Show More Activities
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- System Status -->
+                    <div class="dashboard-card p-6">
+                        <h2 class="text-2xl font-bold text-slate dark:text-white mb-6">System Status</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Server Uptime</span>
+                                    <span class="font-bold text-green-600 dark:text-green-400">99.8%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 99.8%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Database Health</span>
+                                    <span class="font-bold text-green-600 dark:text-green-400">Optimal</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mr-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Storage Usage</span>
+                                    <span class="font-bold text-terracotta">76%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                    <div class="bg-terracotta h-2 rounded-full" style="width: 76%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium">Last Backup</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Nov 5, 2023 02:00 AM</div>
+                                    </div>
+                                    <button class="px-4 py-2 bg-terracotta text-white rounded-lg hover:bg-terracotta/90 transition">
+                                        <i class="fas fa-sync-alt mr-2"></i>
+                                        Backup Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- All Events Section -->
+            <div id="all-events-section" class="content-section">
+                <div class="dashboard-card p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate dark:text-white">All Events</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mt-1">Manage and monitor all your events</p>
+                        </div>
+                        <button class="px-4 py-2 bg-terracotta text-white rounded-lg hover:bg-terracotta/90 transition" onclick="showCreateEvent()">
+                            <i class="fas fa-plus mr-2"></i>
+                            Create New Event
+                        </button>
+                    </div>
+                    
+                    <!-- Search and Filter -->
+                    <div class="search-filter-bar mb-6">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search events..." class="form-input">
+                        </div>
+                        <select class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="social">Social</option>
+                            <option value="conference">Conference</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Events Table -->
+                    <div class="events-table-container">
+                        <table class="events-table">
+                            <thead>
+                                <tr>
+                                    <th>Event Name</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Venue</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">Tech Summit 2023</td>
+                                    <td><span class="status-badge completed">Conference</span></td>
+                                    <td>Nov 15, 2023</td>
+                                    <td>Convention Center</td>
+                                    <td>500/500</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Winter Gala</td>
+                                    <td><span class="status-badge pending">Social</span></td>
+                                    <td>Dec 20, 2023</td>
+                                    <td>Grand Hotel</td>
+                                    <td>250/300</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Product Launch X1</td>
+                                    <td><span class="status-badge active">Corporate</span></td>
+                                    <td>Oct 28, 2023</td>
+                                    <td>Innovation Hub</td>
+                                    <td>150/150</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Annual Conference</td>
+                                    <td><span class="status-badge active">Conference</span></td>
+                                    <td>Jan 12, 2024</td>
+                                    <td>Business Center</td>
+                                    <td>300/400</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Charity Dinner</td>
+                                    <td><span class="status-badge cancelled">Social</span></td>
+                                    <td>Sep 30, 2023</td>
+                                    <td>Community Hall</td>
+                                    <td>0/100</td>
+                                    <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Summer Music Fest</td>
+                                    <td><span class="status-badge active">Social</span></td>
+                                    <td>Jun 15, 2024</td>
+                                    <td>City Park</td>
+                                    <td>1000/5000</td>
+                                    <td><span class="status-badge pending">Upcoming</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                            <button class="action-btn delete-btn">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+
+                </div>
+            </div>
+            
+            <!-- Create Event Section -->
+            <div id="create-event-section" class="content-section">
+                <div class="dashboard-card p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate dark:text-white">Create New Event</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mt-1">Fill in the details to create a new event</p>
+                        </div>
+                        <button class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition" onclick="showAllEvents()">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back to Events
+                        </button>
+                    </div>
+                    
+                    <!-- Create Event Form -->
+                    <form id="create-event-form">
+                        <div class="form-grid mb-6">
+                            <div class="form-group">
+                                <label class="form-label">Event Name *</label>
+                                <input type="text" class="form-input" placeholder="Enter event name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Event Category *</label>
+                                <select class="form-input" required>
+                                    <option value="">Select category</option>
+                                    <option value="corporate">Corporate</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="social">Social</option>
+                                    <option value="conference">Conference</option>
+                                    <option value="product-launch">Product Launch</option>
+                                    <option value="charity">Charity</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Start Date *</label>
+                                <input type="datetime-local" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">End Date *</label>
+                                <input type="datetime-local" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Venue *</label>
+                                <input type="text" class="form-input" placeholder="Enter venue address" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Capacity *</label>
+                                <input type="number" class="form-input" placeholder="Maximum attendees" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ticket Price ($)</label>
+                                <input type="number" class="form-input" placeholder="Enter ticket price" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-input">
+                                    <option value="draft">Draft</option>
+                                    <option value="active">Active</option>
+                                    <option value="upcoming">Upcoming</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-6">
+                            <label class="form-label">Event Description *</label>
+                            <textarea class="form-input form-textarea" placeholder="Describe your event in detail..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group mb-6">
+                            <label class="form-label">Featured Image</label>
+                            <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 dark:text-gray-400">Drag & drop your image here or click to browse</p>
+                                <input type="file" class="hidden" id="event-image">
+                                <label for="event-image" class="inline-block mt-4 px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer">
+                                    Choose File
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-4">
+                            <button type="button" class="cancel-btn" onclick="showAllEvents()">Cancel</button>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-save mr-2"></i>
+                                Create Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Orders Section -->
+            <div id="orders-section" class="content-section">
+                <div class="dashboard-card p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate dark:text-white">All Orders</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mt-1">Manage and track all event orders</p>
+                        </div>
+                        <button class="px-4 py-2 bg-terracotta text-white rounded-lg hover:bg-terracotta/90 transition">
+                            <i class="fas fa-download mr-2"></i>
+                            Export Report
+                        </button>
+                    </div>
+                    
+                    <!-- Orders Summary -->
+                    <div class="orders-summary mb-6">
+                        <div class="order-summary-card">
+                            <h3>156</h3>
+                            <p>Total Orders</p>
+                        </div>
+                        <div class="order-summary-card">
+                            <h3>$42.8K</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                        <div class="order-summary-card">
+                            <h3>124</h3>
+                            <p>Completed Orders</p>
+                        </div>
+                        <div class="order-summary-card">
+                            <h3>18</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Filter -->
+                    <div class="search-filter-bar mb-6">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search orders..." class="form-input">
+                        </div>
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+                        <input type="date" class="filter-select" placeholder="Filter by date">
+                    </div>
+                    
+                    <!-- Orders Table -->
+                    <div class="events-table-container">
+                        <table class="events-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Event</th>
+                                    <th>Order Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-045</td>
+                                    <td>John Smith</td>
+                                    <td>Tech Summit 2023</td>
+                                    <td>Nov 15, 2023</td>
+                                    <td class="font-bold">$2,450</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-046</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>Winter Gala</td>
+                                    <td>Dec 20, 2023</td>
+                                    <td class="font-bold">$3,200</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-047</td>
+                                    <td>Michael Brown</td>
+                                    <td>Product Launch</td>
+                                    <td>Oct 28, 2023</td>
+                                    <td class="font-bold">$1,850</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-048</td>
+                                    <td>Lisa Anderson</td>
+                                    <td>Annual Conference</td>
+                                    <td>Jan 12, 2024</td>
+                                    <td class="font-bold">$4,500</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-049</td>
+                                    <td>Robert Williams</td>
+                                    <td>Charity Dinner</td>
+                                    <td>Sep 30, 2023</td>
+                                    <td class="font-bold">$1,200</td>
+                                    <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#EVT-2023-050</td>
+                                    <td>Emma Wilson</td>
+                                    <td>Summer Music Fest</td>
+                                    <td>Jun 10, 2024</td>
+                                    <td class="font-bold">$750</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                   
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript - EXACTLY LIKE CLIENT DASHBOARD -->
+    <script>
+        // Simulate authentication state
+        let isAuthenticated = true;
+        let currentSection = 'overview';
+        
+        // Logout Functionality
+        function handleLogout() {
+            // Show logout confirmation
+            if (confirm("Are you sure you want to logout?")) {
+                // Simulate logout process
+                isAuthenticated = false;
+                
+                // Redirect to login page
+                window.location.href = "Login.html";
+            }
+        }
+
+        // Initialize Charts
+        function initializeCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart');
+            if (!revenueCtx) return null;
+            
+            const revenueChart = new Chart(revenueCtx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000, 28000, 35000, 32000, 40000, 38000, 45000],
+                        borderColor: '#E07A5F',
+                        backgroundColor: 'rgba(224, 122, 95, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#E07A5F',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                color: document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#4B5563',
+                                font: {
+                                    family: "'Space Grotesk', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: document.documentElement.classList.contains('dark') ? '#374151' : '#fff',
+                            titleColor: document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#1F2937',
+                            bodyColor: document.documentElement.classList.contains('dark') ? '#D1D5DB' : '#4B5563',
+                            borderColor: '#E07A5F',
+                            borderWidth: 1,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                color: document.documentElement.classList.contains('dark') ? '#9CA3AF' : '#6B7280',
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                color: document.documentElement.classList.contains('dark') ? '#9CA3AF' : '#6B7280'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Event Type Chart
+            const eventTypeCtx = document.getElementById('eventTypeChart');
+            if (!eventTypeCtx) return { revenueChart };
+            
+            const eventTypeChart = new Chart(eventTypeCtx.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Corporate', 'Wedding', 'Social', 'Conference', 'Product Launch'],
+                    datasets: [{
+                        data: [35, 25, 15, 15, 10],
+                        backgroundColor: [
+                            '#E07A5F',
+                            '#81B29A',
+                            '#3D405B',
+                            '#6D6875',
+                            '#F4F1DE'
+                        ],
+                        borderColor: document.documentElement.classList.contains('dark') ? '#262626' : '#fff',
+                        borderWidth: 2,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'right',
+                            labels: {
+                                color: document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#4B5563',
+                                font: {
+                                    family: "'Space Grotesk', sans-serif",
+                                    size: 12
+                                },
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: document.documentElement.classList.contains('dark') ? '#374151' : '#fff',
+                            titleColor: document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#1F2937',
+                            bodyColor: document.documentElement.classList.contains('dark') ? '#D1D5DB' : '#4B5563',
+                            borderColor: '#E07A5F',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} events (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            return { revenueChart, eventTypeChart };
+        }
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId + '-section');
+            if (section) {
+                section.classList.add('active');
+                currentSection = sectionId;
+                
+                // Update page title and subtitle
+                updatePageTitle(sectionId);
+                
+                // Add active class to corresponding nav item
+                document.querySelector(`.nav-item[data-section="${sectionId}"]`)?.classList.add('active');
+                
+                // Initialize charts if showing overview
+                if (sectionId === 'overview' && !window.chartsInitialized) {
+                    window.charts = initializeCharts();
+                    window.chartsInitialized = true;
+                }
+            }
+        }
+
+        function showAllEvents() {
+            showSection('all-events');
+        }
+
+        function showCreateEvent() {
+            showSection('create-event');
+        }
+
+        function showOrders() {
+            showSection('orders');
+        }
+
+        function updatePageTitle(section) {
+            const titleMap = {
+                'overview': 'Dashboard Overview',
+                'all-events': 'All Events',
+                'create-event': 'Create Event',
+                'orders': 'Order Management'
+            };
+            
+            const subtitleMap = {
+                'overview': 'Monitor your events, revenue, and customer activity',
+                'all-events': 'Manage and monitor all your events',
+                'create-event': 'Fill in the details to create a new event',
+                'orders': 'Manage and track all event orders'
+            };
+            
+            document.getElementById('page-title').textContent = titleMap[section] || titleMap['overview'];
+            document.getElementById('page-subtitle').textContent = subtitleMap[section] || subtitleMap['overview'];
+        }
+
+        // Handle form submission
+        function handleCreateEvent(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const eventData = Object.fromEntries(formData.entries());
+            
+            // Here you would typically send this to your backend
+            alert(`Event "${eventData['event-name']}" created successfully!`);
+            
+            // Reset form and go back to all events
+            event.target.reset();
+            showAllEvents();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize charts on overview page
+            const charts = initializeCharts();
+            window.chartsInitialized = true;
+            window.charts = charts;
+            
+            // Logout button event listeners
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', handleLogout);
+            }
+            
+            // Navigation event listeners
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    if (section) {
+                        showSection(section);
+                    }
+                });
+            });
+            
+            // Handle create event form submission
+            const createEventForm = document.getElementById('create-event-form');
+            if (createEventForm) {
+                createEventForm.addEventListener('submit', handleCreateEvent);
+            }
+            
+            // Add action button event listeners
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.textContent.toLowerCase();
+                    const row = this.closest('tr');
+                    const eventName = row.querySelector('td:first-child').textContent;
+                    
+                    switch(action) {
+                        case 'view':
+                            alert(`Viewing details for: ${eventName}`);
+                            break;
+                        case 'edit':
+                            alert(`Editing: ${eventName}`);
+                            showCreateEvent();
+                            break;
+                        case 'delete':
+                            if (confirm(`Are you sure you want to delete "${eventName}"?`)) {
+                                row.remove();
+                                alert(`"${eventName}" has been deleted.`);
+                            }
+                            break;
+                    }
+                });
+            });
+            
+            // Theme Toggle function - EXACTLY LIKE CLIENT DASHBOARD
+            function toggleTheme() {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    document.querySelectorAll('.fa-moon').forEach(icon => icon.classList.add('hidden'));
+                    document.querySelectorAll('.fa-sun').forEach(icon => icon.classList.remove('hidden'));
+                    document.querySelectorAll('#theme-toggle, #theme-toggle-desktop').forEach(btn => btn.classList.add('active'));
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.querySelectorAll('.fa-moon').forEach(icon => icon.classList.remove('hidden'));
+                    document.querySelectorAll('.fa-sun').forEach(icon => icon.classList.add('hidden'));
+                    document.querySelectorAll('#theme-toggle, #theme-toggle-desktop').forEach(btn => btn.classList.remove('active'));
+                    localStorage.setItem('theme', 'light');
+                }
+                
+                // Update charts if they exist
+                if (window.charts && window.charts.revenueChart) {
+                    window.charts.revenueChart.update();
+                }
+                if (window.charts && window.charts.eventTypeChart) {
+                    window.charts.eventTypeChart.update();
+                }
+            }
+            
+            // Theme Toggle for sidebar button
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Theme Toggle for desktop header button
+            const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+            if (themeToggleDesktop) {
+                themeToggleDesktop.addEventListener('click', toggleTheme);
+            }
+            
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.querySelectorAll('.fa-moon').forEach(icon => icon.classList.add('hidden'));
+                document.querySelectorAll('.fa-sun').forEach(icon => icon.classList.remove('hidden'));
+                document.querySelectorAll('#theme-toggle, #theme-toggle-desktop').forEach(btn => btn.classList.add('active'));
+            }
+            
+            // RTL Toggle function - EXACTLY LIKE CLIENT DASHBOARD
+            function toggleRTL() {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    document.querySelectorAll('#rtl-toggle, #rtl-toggle-desktop').forEach(btn => {
+                        btn.textContent = '⇄';
+                        btn.classList.remove('active');
+                    });
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    document.querySelectorAll('#rtl-toggle, #rtl-toggle-desktop').forEach(btn => {
+                        btn.textContent = '⇄';
+                        btn.classList.add('active');
+                    });
+                    localStorage.setItem('dir', 'rtl');
+                }
+            }
+            
+            // RTL Toggle for sidebar button
+            const rtlToggle = document.getElementById('rtl-toggle');
+            if (rtlToggle) {
+                rtlToggle.addEventListener('click', toggleRTL);
+            }
+            
+            // RTL Toggle for desktop header button
+            const rtlToggleDesktop = document.getElementById('rtl-toggle-desktop');
+            if (rtlToggleDesktop) {
+                rtlToggleDesktop.addEventListener('click', toggleRTL);
+            }
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                document.querySelectorAll('#rtl-toggle, #rtl-toggle-desktop').forEach(btn => {
+                    btn.textContent = '⇄';
+                    btn.classList.add('active');
+                });
+            }
+            
+            // Mobile Hamburger Toggle - EXACTLY LIKE CLIENT DASHBOARD
+            const mobileHamburger = document.getElementById('mobile-hamburger');
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('active');
+                sidebarOverlay.classList.toggle('active');
+                mobileHamburger.classList.toggle('active');
+                
+                if (sidebar.classList.contains('active')) {
+                    mobileHamburger.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileHamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            }
+            
+            if (mobileHamburger) {
+                mobileHamburger.addEventListener('click', toggleSidebar);
+            }
+            
+            // Close sidebar when clicking on overlay
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', toggleSidebar);
+            }
+            
+            // Close sidebar when clicking on a nav item on mobile
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth <= 1024) {
+                        toggleSidebar();
+                    }
+                });
+            });
+            
+            // Check authentication status (simulated)
+            if (!isAuthenticated) {
+                window.location.href = "Login.html";
+            }
+            
+            // Handle window resize - EXACTLY LIKE CLIENT DASHBOARD
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 1024) {
+                    // On desktop, ensure sidebar is visible and overlay is hidden
+                    sidebar.classList.add('active');
+                    sidebarOverlay.classList.remove('active');
+                    if (mobileHamburger) {
+                        mobileHamburger.classList.remove('active');
+                        mobileHamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                } else {
+                    // On mobile, hide sidebar by default
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                    if (mobileHamburger) {
+                        mobileHamburger.classList.remove('active');
+                        mobileHamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+            
+            // Initialize based on screen size
+            if (window.innerWidth > 1024) {
+                sidebar.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groww Events | Modern Event Experiences</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="Redefining events through minimalist design and intentional experiences. Where every detail matters.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="modern events, minimalist design, luxury experiences, boutique event planning, design-led events">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'fade-up': 'fadeUp 0.7s ease-out',
+                        'glitch': 'glitch 2s infinite',
+                        'gradient-shift': 'gradientShift 4s ease infinite',
+                        'blob': 'blob 7s infinite',
+                        'text-reveal': 'textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1)',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        glitch: {
+                            '0%, 100%': { transform: 'translate(0)' },
+                            '10%': { transform: 'translate(-2px, 2px)' },
+                            '20%': { transform: 'translate(2px, -2px)' },
+                            '30%': { transform: 'translate(-2px, -2px)' },
+                            '40%': { transform: 'translate(2px, 2px)' },
+                            '50%': { transform: 'translate(-2px, 2px)' },
+                            '60%': { transform: 'translate(2px, -2px)' },
+                            '70%': { transform: 'translate(-2px, -2px)' },
+                            '80%': { transform: 'translate(2px, 2px)' },
+                            '90%': { transform: 'translate(-2px, 2px)' },
+                        },
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        textReveal: {
+                            '0%': { transform: 'translate(0, 100%)' },
+                            '100%': { transform: 'translate(0, 0)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Styles for Home Page 2 */
+        body {
+            background: #FAFAFA;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #0A0A0A;
+            color: #FAFAFA;
+        }
+        
+        /* Element cards images */
+        .element-card {
+            height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .element-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .element-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Modern Card Design */
+        .modern-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .modern-card {
+            background: #1A1A1A;
+            border-color: #333333;
+        }
+        
+        .modern-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-color: #E07A5F;
+        }
+        
+        .dark .modern-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            border-color: #81B29A;
+        }
+        
+        /* Geometric Background Pattern */
+        .geometric-bg {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(224, 122, 95, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(129, 178, 154, 0.05) 0%, transparent 25%);
+        }
+        
+        .dark .geometric-bg {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(224, 122, 95, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(129, 178, 154, 0.1) 0%, transparent 25%);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, #E07A5F, #81B29A, #6D6875);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        /* Animated Border */
+        .animated-border {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #E07A5F, #81B29A, #6D6875, #E07A5F);
+            background-size: 400% 400%;
+            border-radius: 14px;
+            z-index: -1;
+            animation: gradientShift 4s ease infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .animated-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Text Reveal Animation */
+        .text-reveal {
+            overflow: hidden;
+        }
+        
+        .text-reveal span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        
+        .text-reveal span:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .text-reveal span:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        /* Circular Progress */
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+        
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            transform: translate(10px, 10px);
+        }
+        
+        .circular-progress .bg {
+            stroke: #E5E5E5;
+        }
+        
+        .dark .circular-progress .bg {
+            stroke: #333333;
+        }
+        
+        .circular-progress .progress {
+            stroke: #E07A5F;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 314;
+            animation: progress 2s ease-out forwards;
+        }
+        
+        @keyframes progress {
+            to {
+                stroke-dashoffset: var(--offset);
+            }
+        }
+        
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 25s linear infinite;
+        }
+        
+        /* Custom Button */
+        .btn-magnetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-magnetic:hover {
+            background: #D1664A;
+            transform: scale(1.05);
+        }
+        
+        /* Navigation Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dropdown-menu {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        [dir="rtl"] .dropdown-menu {
+            left: auto;
+            right: 0;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #4B5563;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .dark .dropdown-item {
+            color: #D1D5DB;
+        }
+        
+        .dropdown-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+            padding-left: 1.75rem;
+        }
+        
+        [dir="rtl"] .dropdown-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 1.75rem;
+        }
+        
+        .dark .dropdown-item:hover {
+            background: #374151;
+        }
+        
+        /* Navigation */
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        
+        [dir="rtl"] .nav-item::after {
+            left: auto;
+            right: 0;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        /* Section Dividers */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E07A5F, transparent);
+            margin: 4rem 0;
+        }
+        
+        .dark .section-divider {
+            background: linear-gradient(90deg, transparent, #81B29A, transparent);
+        }
+        
+        /* Social Media Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #374151;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icon i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(224, 122, 95, 0.3);
+        }
+        
+        /* Auth Buttons */
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .auth-btn.login:hover {
+            border-color: #E07A5F;
+            color: #E07A5F;
+        }
+        
+        .auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .auth-btn.signup:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        
+        /* Toggle Buttons Compact */
+        .toggle-compact {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+        }
+        
+        .toggle-btn:hover {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        
+        .dark .toggle-btn:hover {
+            background: #4B5563;
+            color: #E5E7EB;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+         /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] .marquee-content {
+            animation-direction: reverse;
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content {
+            padding-right: 2rem;
+            padding-left: 0;
+        }
+        
+        [dir="rtl"] .dropdown > button i {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+        
+        /* Navigation spacing */
+        .nav-spacing {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .auth-buttons-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .desktop-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        /* Hero gradient for light mode */
+        .hero-gradient-2 {
+            background: linear-gradient(135deg, #F9F7F3 0%, #FFFFFF 100%);
+        }
+        
+        .dark .hero-gradient-2 {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+        }
+        
+        /* FIXED: Mobile Menu Styles */
+        #mobile-menu {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .dark #mobile-menu {
+            background: #1A1A1A;
+            border-color: #404040;
+        }
+
+        #mobile-menu.menu-open {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Mobile menu items */
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+
+        .dark .mobile-menu-item {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-menu-item:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+            padding-left: 2rem;
+        }
+
+        .dark .mobile-menu-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-menu-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        /* Mobile auth buttons */
+        .mobile-auth-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin: 0.25rem;
+            border: 1px solid transparent;
+        }
+
+        .mobile-auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+
+        .dark .mobile-auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+
+        .mobile-auth-btn.login:hover {
+            background-color: #E07A5F;
+            color: white;
+            border-color: #E07A5F;
+        }
+
+        .mobile-auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+
+        .mobile-auth-btn.signup:hover {
+            background: #D1664A;
+        }
+
+        /* Lock body scroll when menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Mobile dropdown items - FIXED */
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-dropdown-content.show {
+            max-height: 500px;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.95rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F9FAFB;
+        }
+
+        .dark .mobile-dropdown-item {
+            color: #9CA3AF;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-dropdown-item:hover {
+            color: #E07A5F;
+            background-color: #F9FAFB;
+            padding-left: 3rem;
+        }
+
+        .dark .mobile-dropdown-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-dropdown-item:hover {
+            padding-left: 2.5rem;
+            padding-right: 3rem;
+        }
+        
+        /* Mobile dropdown button arrows */
+        [dir="rtl"] .mobile-dropdown-btn i {
+            transform: rotate(180deg);
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content.show ~ .mobile-dropdown-btn i {
+            transform: rotate(0deg);
+        }
+        
+    </style>
+</head>
+<body class="geometric-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+<i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-display font-bold tracking-tight text-slate dark:text-white">Groww</span>
+                        <span class="text-2xl font-display font-bold tracking-tight text-terracotta">Events</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden xl:flex items-center">
+                    <div class="desktop-nav-container">
+                        <!-- Navigation Items -->
+                        <div class="nav-spacing">
+                            <!-- Home Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Home <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="index.html" class="dropdown-item">
+                                        <i class="fas fa-home me-2"></i>
+                                        Home 1
+                                    </a>
+                                    <a href="Home 2.html" class="dropdown-item">
+                                        <i class="fas fa-home me-2"></i>
+                                        Home 2
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- About -->
+                            <a href="About.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                About
+                            </a>
+                            
+                            <!-- Services -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Services <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Event.html" class="dropdown-item">
+                                        <i class="fas fa-star me-2"></i>
+                                        Event Planning
+                                    </a>
+                                    <a href="Bday.html" class="dropdown-item">
+                                        <i class="fas fa-cake mr-2"></i>
+                                        Birthday Party
+                                    </a>
+                                    <a href="wedding.html" class="dropdown-item">
+                                        <i class="fas fa-heart me-2"></i>
+                                        Wedding Services
+                                    </a>
+                                    <a href="Corporate.html" class="dropdown-item">
+                                        <i class="fas fa-building me-2"></i>
+                                        Corporate Events
+                                    </a>
+                                    <a href="Marketing.html" class="dropdown-item">
+                                        <i class="fas fa-bullhorn me-2"></i>
+                                        Marketing Events
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Blog -->
+                            <a href="Blog.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Blog
+                            </a>
+                            
+                            <!-- Pricing -->
+                            <a href="Pricing.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Pricing
+                            </a>
+                            
+                            <!-- Contact Us -->
+                            <a href="Contact.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Contact 
+                            </a>
+                            
+                            <!-- Dashboard Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Dashboard <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Admin.html" class="dropdown-item">
+                                        <i class="fas fa-user-shield me-2"></i>
+                                        Admin
+                                    </a>
+                                    <a href="Client.html" class="dropdown-item">
+                                        <i class="fas fa-user me-2"></i>
+                                        Client
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                       <!-- Auth Buttons -->
+                        <div class="flex items-center gap-3 ml-8">
+                            <a href="Login.html" class="auth-btn login">
+                                Login
+                            </a>
+                            <a href="Signup.html" class="auth-btn signup">
+                                Sign Up
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Compact Theme & Language Toggle -->
+                    <div class="flex gap-2 ml-4">
+                        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-toggle" class="xl:hidden text-slate dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu - FIXED -->
+            <div id="mobile-menu" class="xl:hidden hidden">
+                <!-- Home -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="index.html" class="mobile-dropdown-item">Home 1</a>
+                        <a href="Home 2.html" class="mobile-dropdown-item">Home 2</a>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <a href="About.html" class="mobile-menu-item">About</a>
+                
+                <!-- Services -->
+                 <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Services</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Event.html" class="mobile-dropdown-item">Event Planning</a>
+                        <a href="Bday.html" class="mobile-dropdown-item">Birthday Party</a>
+                        <a href="wedding.html" class="mobile-dropdown-item">Wedding Services</a>
+                        <a href="Corporate.html" class="mobile-dropdown-item">Corporate Events</a>
+                        <a href="Marketing.html" class="mobile-dropdown-item">Marketing Events</a>
+                    </div>
+                </div>
+                
+                <!-- Blog -->
+                <a href="Blog.html" class="mobile-menu-item">Blog</a>
+                
+                <!-- Pricing -->
+                <a href="Pricing.html" class="mobile-menu-item">Pricing</a>
+                
+                <!-- Contact Us -->
+                <a href="Contact.html" class="mobile-menu-item">Contact</a>
+                
+                <!-- Dashboard -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Admin.html" class="mobile-dropdown-item">Admin</a>
+                        <a href="Client.html" class="mobile-dropdown-item">Client</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 p-6">
+                    <a href="Login.html" class="mobile-auth-btn login flex-1 text-center">
+                        Login
+                    </a>
+                    <a href="Signup.html" class="mobile-auth-btn signup flex-1 text-center">
+                        Sign Up
+                    </a>
+                </div>
+                
+                <!-- Mobile Toggle Buttons -->
+                <div class="flex justify-center gap-3 p-6 border-t border-gray-200 dark:border-gray-800">
+                    <button id="theme-toggle-mobile" class="toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="rtl-toggle-mobile" class="toggle-btn">
+                        ⇄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Minimalist -->
+    <section class="hero-gradient-2 pt-32 pb-20 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-terracotta/10 dark:bg-terracotta/5 rounded-full blur-3xl animate-blob"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sage/10 dark:bg-sage/5 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Subtle Badge -->
+                <div class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 rounded-full mb-8 border border-gray-200 dark:border-gray-700 animate-fade-up">
+                    <div class="w-2 h-2 bg-terracotta rounded-full mr-2 animate-pulse-soft"></div>
+                    <span class="text-sm font-medium text-slate dark:text-gray-300">Redefining Event Experiences</span>
+                </div>
+                
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-6 leading-tight animate-fade-up" style="animation-delay: 0.1s">
+    <span class="text-slate dark:text-white">Next-Gen Event System :</span>
+    <span class="gradient-text">The Future of Experiences</span>
+</h1>
+                
+                <!-- Subheadline -->
+                <p class="text-xl md:text-2xl text-dusk dark:text-gray-400 mb-12 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.3s">
+                    We create minimalist, intentional event experiences where every detail serves a purpose.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style="animation-delay: 0.5s">
+                    <a href="#contact" class="btn-magnetic px-8 py-4 rounded-lg font-medium hover:shadow-lg hover:shadow-terracotta/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fas fa-calendar-plus mr-2"></i> Start a Project
+                    </a>
+                    <a href="#process" class="px-8 py-4 border border-gray-300 dark:border-gray-700 rounded-lg font-medium hover:border-terracotta hover:bg-terracotta/5 dark:hover:border-sage dark:hover:bg-sage/5 transition">
+                        <i class="fas fa-play-circle mr-2"></i> View Our Process
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Brands -->
+    <section class="py-12 border-y border-gray-200 dark:border-gray-800 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <div class="inline-flex items-center space-x-16 mx-8">
+                    <span class="text-gray-500 dark:text-gray-600 text-sm font-medium uppercase tracking-wider">Selected Clients</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Adobe</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Apple</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Nike</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Airbnb</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Tesla</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Google</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Spotify</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="inline-flex items-center space-x-16 mx-8">
+                    <span class="text-gray-500 dark:text-gray-600 text-sm font-medium uppercase tracking-wider">Selected Clients</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Adobe</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Apple</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Nike</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Airbnb</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Tesla</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Google</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                    <span class="text-xl font-display text-slate dark:text-white">Spotify</span>
+                    <span class="text-gray-300 dark:text-gray-600">•</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section - Updated with Images -->
+    <section id="philosophy" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Column -->
+                <div class="animate-fade-up">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-px bg-gradient-to-r from-terracotta to-transparent mr-4"></div>
+                        <span class="text-sm font-medium uppercase tracking-wider text-dusk dark:text-gray-500">Our Philosophy</span>
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-8 text-slate dark:text-white">
+                        Less is More,
+                        <span class="gradient-text">When Done Correct</span>
+                    </h2>
+                    
+                    <p class="text-lg text-dusk dark:text-gray-400 mb-8">
+                        In a world of sensory overload, we believe in the power of subtraction. Our events are designed with intention, removing the unnecessary to highlight what truly matters—connection, emotion, and meaning.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="modern-card p-6">
+                            <div class="text-3xl font-bold text-terracotta mb-2">01</div>
+                            <h3 class="font-bold mb-2 text-slate dark:text-white">Intentional Design</h3>
+                            <p class="text-sm text-dusk dark:text-gray-400">Every element serves a purpose</p>
+                        </div>
+                        <div class="modern-card p-6">
+                            <div class="text-3xl font-bold text-sage mb-2">02</div>
+                            <h3 class="font-bold mb-2 text-slate dark:text-white">Emotional Impact</h3>
+                            <p class="text-sm text-dusk dark:text-gray-400">Creating moments that resonate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Updated with 4 Image Cards -->
+                <div class="relative">
+                    <div class="modern-card p-8">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <!-- Card 1: Nature/Environment -->
+                            <div class="element-card">
+                                <img src="assest/ele.jpg" alt="Nature and environment in events" class="image-hover">
+                                <div class="absolute top-2 left-2 bg-white/80 dark:bg-black/80 text-xs px-2 py-1 rounded">Nature</div>
+                            </div>
+                            
+                            <!-- Card 2: Lighting/Ambiance -->
+                            <div class="element-card">
+                                <img src="assest/ele2.jpg" alt="Lighting and ambiance design" class="image-hover">
+                                <div class="absolute top-2 left-2 bg-white/80 dark:bg-black/80 text-xs px-2 py-1 rounded">Lighting</div>
+                            </div>
+                            
+                            <!-- Card 3: Space/Architecture -->
+                            <div class="element-card">
+                                <img src="assest/ele3.jpg" alt="Space and architecture design" class="image-hover">
+                                <div class="absolute top-2 left-2 bg-white/80 dark:bg-black/80 text-xs px-2 py-1 rounded">Space</div>
+                            </div>
+                            
+                            <!-- Card 4: Details/Textures -->
+                            <div class="element-card">
+                                <img src="assest/ele4.jpg" alt="Details and textures in design" class="image-hover">
+                                <div class="absolute top-2 left-2 bg-white/80 dark:bg-black/80 text-xs px-2 py-1 rounded">Details</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold mb-2 text-slate dark:text-white">The Elements of Experience</h3>
+                            <p class="text-dusk dark:text-gray-400">Balance, harmony, and intentionality</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Element -->
+                    <!-- <div class="absolute -top-6 -right-6 w-20 h-20 bg-gradient-to-br from-terracotta to-sage rounded-xl flex items-center justify-center animate-float">
+                        <i class="fas fa-star text-white text-xl"></i>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 bg-gray-50 dark:bg-gray-900/30">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 rounded-full mb-6 border border-gray-200 dark:border-gray-700">
+                    <span class="text-sm font-medium text-slate dark:text-gray-300">Our Methodology</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6 text-slate dark:text-white">
+                    The
+                    <span class="gradient-text">Minimalist</span>
+                    Approach
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-400 max-w-2xl mx-auto">
+                    A refined four-step process that focuses on quality over quantity.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="modern-card p-8 group">
+                    <div class="flex items-center mb-6">
+                        <div class="circular-progress mr-6">
+                            <svg width="140" height="140">
+                                <circle class="bg" cx="70" cy="70" r="50"></circle>
+                                <circle class="progress" cx="70" cy="70" r="50" style="--offset: 300;"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-slate dark:text-white">01</div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate dark:text-white">Discover</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-6">
+                        Deep dive into your brand essence and objectives. We listen more than we speak.
+                    </p>
+                    <div class="flex items-center text-terracotta">
+                        <span class="text-sm font-medium">Explore Phase</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs transform group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="modern-card p-8 group md:transform md:-translate-y-4">
+                    <div class="flex items-center mb-6">
+                        <div class="circular-progress mr-6">
+                            <svg width="140" height="140">
+                                <circle class="bg" cx="70" cy="70" r="50"></circle>
+                                <circle class="progress" cx="70" cy="70" r="50" style="--offset: 235.5;"></circle>
+
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-slate dark:text-white">02</div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate dark:text-white">Define</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-6">
+                        Establish clear parameters and eliminate the unnecessary. Focus on what truly matters.
+                    </p>
+                    <div class="flex items-center text-sage">
+                        <span class="text-sm font-medium">Focus Phase</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs transform group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="modern-card p-8 group">
+                    <div class="flex items-center mb-6">
+                        <div class="circular-progress mr-6">
+                            <svg width="140" height="140">
+                                <circle class="bg" cx="70" cy="70" r="50"></circle>
+                                <circle class="progress" cx="70" cy="70" r="50" style="--offset: 160.5;"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-slate dark:text-white">03</div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate dark:text-white">Design</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-6">
+                        Craft the experience with precision. Every detail is intentional, nothing is arbitrary.
+                    </p>
+                    <div class="flex items-center text-terracotta">
+                        <span class="text-sm font-medium">Create Phase</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs transform group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="modern-card p-8 group md:transform md:-translate-y-4">
+                    <div class="flex items-center mb-6">
+                        <div class="circular-progress mr-6">
+                            <svg width="140" height="140">
+                                <circle class="bg" cx="70" cy="70" r="50"></circle>
+                                <circle class="progress" cx="70" cy="70" r="50" style="--offset: 78.5;"></circle>
+
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-slate dark:text-white">04</div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate dark:text-white">Deliver</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-6">
+                        Flawless execution with invisible management. The experience feels effortless.
+                    </p>
+                    <div class="flex items-center text-sage">
+                        <span class="text-sm font-medium">Execute Phase</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs transform group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work -->
+    <section id="work" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-px bg-gradient-to-r from-terracotta to-transparent mr-4"></div>
+                        <span class="text-sm font-medium uppercase tracking-wider text-dusk dark:text-gray-500">Case Studies</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-slate dark:text-white">
+                        <span class="gradient-text">Selected</span>
+                        <span class="block">Projects</span>
+                    </h2>
+                </div>
+                <div class="mt-6 lg:mt-0">
+                    <a href="#contact" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-lg font-medium hover:border-terracotta dark:hover:border-sage hover:bg-terracotta/5 dark:hover:bg-sage/5 transition">
+                        View All Work <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+               <a href="#" class="modern-card group overflow-hidden animated-border">
+                    <!-- Full-width image container -->
+                    <div class="h-64 relative overflow-hidden">
+                           <img src="assest/ele5.jpg" 
+                            alt="Birthday Party Event" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <div class="text-white font-bold text-2xl drop-shadow-lg">Birthday Party Event</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2 text-slate dark:text-white">The Ultimate Birthday Experience</h3>
+                                <p class="text-dusk dark:text-gray-400">New York City, 2023</p>
+                            </div>
+                            <div class="text-3xl font-bold text-terracotta">01</div>
+                        </div>
+                        <p class="text-dusk dark:text-gray-400 mb-6">
+                            A sophisticated milestone birthday celebration where personal stories met elegant design. We transformed a rooftop venue into a journey through decades of memories, creating an intimate yet grand experience for family and friends.
+                        </p>
+                        <div class="flex items-center text-terracotta">
+                            <span>View Case Study</span>
+                            <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Project 2 -->
+                <a href="#" class="modern-card group overflow-hidden animated-border">
+                    <!-- Full-width image container -->
+                    <div class="h-64 relative overflow-hidden">
+                            <img src="assest/ele6.jpg" 
+                            alt="Atelier Wedding Event" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <div class="text-white font-bold text-2xl drop-shadow-lg">Atelier Wedding</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2 text-slate dark:text-white">Intimate Art Gallery Wedding</h3>
+                                <p class="text-dusk dark:text-gray-400">Paris Plages Beach, 2023</p>
+                            </div>
+                            <div class="text-3xl font-bold text-sage">02</div>
+                        </div>
+                        <p class="text-dusk dark:text-gray-400 mb-6">
+                            A wedding celebration in a contemporary art gallery, where the space became part of the ceremony. Every detail was curated to enhance the emotional experience.
+                        </p>
+                        <div class="flex items-center text-sage">
+                            <span>View Case Study</span>
+                            <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-gray-50 dark:bg-gray-900/30">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6 text-slate dark:text-white">
+                        <span class="gradient-text">Start</span>
+                        <span class="block">Your Journey</span>
+                    </h2>
+                    <p class="text-xl text-dusk dark:text-gray-400 max-w-2xl mx-auto">
+                        Ready to create an event that prioritizes quality over quantity? Let's discuss your vision.
+                    </p>
+                </div>
+                
+                <div class="modern-card p-8 md:p-12">
+                    <form id="contact-form" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-3 text-slate dark:text-gray-300">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-terracotta dark:focus:border-sage transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-3 text-slate dark:text-gray-300">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-terracotta dark:focus:border-sage transition" placeholder="Enter your email">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="event-type" class="block text-sm font-medium mb-3 text-slate dark:text-gray-300">Event Type</label>
+                            <select id="event-type" class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-terracotta dark:focus:border-sage transition">
+                                <option value="" disabled selected>Select event type</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="product-launch">Product Launch</option>
+                                <option value="conference">Conference</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-3 text-slate dark:text-gray-300">Your Vision</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-terracotta dark:focus:border-sage transition" placeholder="Tell us about your vision..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="newsletter" class="w-4 h-4 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded focus:ring-terracotta dark:focus:ring-sage focus:ring-2">
+                            <label for="newsletter" class="ml-3 text-sm text-dusk dark:text-gray-400">
+                                Subscribe to our newsletter for insights on minimalist event design
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-terracotta to-sage rounded-lg font-medium text-white hover:shadow-lg hover:shadow-terracotta/20 dark:hover:shadow-sage/20 transition-all duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i> Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-terracotta rounded flex items-center justify-center">
+                    <i class="fas fa-glass-cheers text-white text-lg"></i>           
+                 </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold text-white">Groww</span>
+                            <span class="text-2xl font-display font-bold text-terracotta">Events</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 opacity-80">
+                        Crafting meaningful events through thoughtful design and exceptional execution since 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+            <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-terracotta transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-terracotta transition">About</a></li>
+                        <li><a href="Event.html" class="hover:text-terracotta transition">Events</a></li>
+                        <li><a href="Blog.html" class="hover:text-terracotta transition">Blog</a></li>
+                        <li><a href="Pricing.html" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="hover:text-terracotta transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#process" class="hover:text-terracotta transition">Minimalist Events</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Luxury Weddings</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Corporate Design</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Brand Experiences</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Conference Planning</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Virtual Events</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-terracotta mt-1 mr-3"></i>
+                            <span>123 Event Street, Creative District, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-terracotta mr-3"></i>
+                            <span>hello@Groww Events.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-terracotta mr-3"></i>
+                            <span>Mon - Fri: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                   
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm opacity-75">&copy; 2023 Groww Events. All rights reserved. Crafted with <i class="fas fa-heart text-terracotta mx-1"></i> and purpose.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-sm hover:text-terracotta transition">Privacy Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Terms of Service</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Cookie Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const themeIcon = themeToggle?.querySelector('.fa-moon');
+        const themeIconSun = themeToggle?.querySelector('.fa-sun');
+        
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            
+            if (document.documentElement.classList.contains('dark')) {
+                if (themeIcon) themeIcon.classList.add('hidden');
+                if (themeIconSun) themeIconSun.classList.remove('hidden');
+                if (themeToggle) themeToggle.classList.add('active');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                if (themeIcon) themeIcon.classList.remove('hidden');
+                if (themeIconSun) themeIconSun.classList.add('hidden');
+                if (themeToggle) themeToggle.classList.remove('active');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+        if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+        
+        // Check saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            if (themeIcon) themeIcon.classList.add('hidden');
+            if (themeIconSun) themeIconSun.classList.remove('hidden');
+            if (themeToggle) themeToggle.classList.add('active');
+        }
+        
+        // RTL Toggle
+        const rtlToggle = document.getElementById('rtl-toggle');
+        const rtlToggleMobile = document.getElementById('rtl-toggle-mobile');
+        
+        function toggleRTL() {
+            if (document.documentElement.dir === 'rtl') {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                if (rtlToggle) rtlToggle.textContent = '⇄';
+                if (rtlToggleMobile) rtlToggleMobile.textContent = '⇄';
+                if (rtlToggle) rtlToggle.classList.remove('active');
+                localStorage.setItem('dir', 'ltr');
+            } else {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                if (rtlToggle) rtlToggle.textContent = '⇄';
+                if (rtlToggleMobile) rtlToggleMobile.textContent = '⇄';
+                if (rtlToggle) rtlToggle.classList.add('active');
+                localStorage.setItem('dir', 'rtl');
+            }
+        }
+        
+        if (rtlToggle) rtlToggle.addEventListener('click', toggleRTL);
+        if (rtlToggleMobile) rtlToggleMobile.addEventListener('click', toggleRTL);
+        
+        // Check saved RTL
+        if (localStorage.getItem('dir') === 'rtl') {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            if (rtlToggle) rtlToggle.textContent = '⇄';
+            if (rtlToggleMobile) rtlToggleMobile.textContent = '⇄';
+            if (rtlToggle) rtlToggle.classList.add('active');
+        }
+        
+        // Mobile Menu Toggle with proper transitions
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const body = document.body;
+        
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpening = mobileMenu.classList.contains('hidden') || !mobileMenu.classList.contains('menu-open');
+                
+                if (isOpening) {
+                    // Open menu
+                    mobileMenu.classList.remove('hidden');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('menu-open');
+                    }, 10);
+                    mobileToggle.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                    
+                    // Lock background scrolling
+                    body.classList.add('menu-open');
+                } else {
+                    // Close menu
+                    mobileMenu.classList.remove('menu-open');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                    mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    
+                    // Unlock background scrolling
+                    body.classList.remove('menu-open');
+                    
+                    // Close all dropdowns
+                    document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
+                        content.classList.remove('show');
+                    });
+                    
+                    // Reset dropdown icons
+                    document.querySelectorAll('.mobile-dropdown-btn i').forEach(icon => {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0)';
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Mobile Dropdown Toggle - FIXED VERSION
+        document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const dropdown = e.target.closest('.mobile-dropdown');
+                const content = dropdown.querySelector('.mobile-dropdown-content');
+                const icon = button.querySelector('.fa-chevron-down');
+                
+                // Toggle current dropdown
+                const isOpening = !content.classList.contains('show');
+                content.classList.toggle('show');
+                
+                // Rotate icon
+                if (isOpening) {
+                    if (document.documentElement.dir === 'rtl') {
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                    
+                    // Close other dropdowns
+                    document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
+                        if (otherContent !== content) {
+                            otherContent.classList.remove('show');
+                        }
+                    });
+                    
+                    // Reset other icons
+                    document.querySelectorAll('.mobile-dropdown-btn').forEach(otherButton => {
+                        if (otherButton !== button) {
+                            const otherIcon = otherButton.querySelector('.fa-chevron-down');
+                            if (otherIcon && document.documentElement.dir === 'rtl') {
+                                otherIcon.style.transform = 'rotate(180deg)';
+                            } else if (otherIcon) {
+                                otherIcon.style.transform = 'rotate(0)';
+                            }
+                        }
+                    });
+                } else {
+                    if (document.documentElement.dir === 'rtl') {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0)';
+                    }
+                }
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#mobile-menu') && !e.target.closest('#mobile-toggle')) {
+                if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                    mobileMenu.classList.remove('menu-open');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                    if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    
+                    // Unlock background scrolling
+                    body.classList.remove('menu-open');
+                    
+                    // Close all dropdowns
+                    document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
+                        content.classList.remove('show');
+                    });
+                    
+                    // Reset dropdown icons
+                    document.querySelectorAll('.mobile-dropdown-btn i').forEach(icon => {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0)';
+                        }
+                    });
+                }
+            }
+        });
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Only close if it's NOT a dropdown item
+                if (!e.target.closest('.mobile-dropdown-item')) {
+                    if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                        mobileMenu.classList.remove('menu-open');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        
+                        // Unlock background scrolling
+                        body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                        mobileMenu.classList.remove('menu-open');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        
+                        // Unlock background scrolling
+                        body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (name && email && message) {
+                    // In a real application, you would send this data to a server
+                    alert('Thank you for your inquiry! We will contact you soon.');
+                    contactForm.reset();
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+        }
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate
+        document.querySelectorAll('.modern-card, .circular-progress').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Initialize text reveal animation
+        const textRevealElements = document.querySelectorAll('.text-reveal');
+        textRevealElements.forEach(el => {
+            const text = el.textContent;
+            const words = text.split(' ');
+            el.innerHTML = words.map(word => `<span>${word}</span>`).join(' ');
+        });
+        
+        // Magnetic button effect
+        document.querySelectorAll('.btn-magnetic').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                button.style.setProperty('--x', `${x}px`);
+                button.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>

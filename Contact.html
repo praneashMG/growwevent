@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Groww Events - Creative Event Solutions</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="Get in touch with Groww Events. Let's discuss how we can transform your next event into an unforgettable experience.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="contact event planners, event management contact, get a quote, event consultation, creative events contact">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'modal-enter': 'modalEnter 0.3s ease-out',
+                        'modal-content': 'modalContentEnter 0.3s ease-out',
+                        'spin-slow': 'spinSlow 20s linear infinite',
+                        'bounce-slow': 'bounceSlow 2s infinite',
+                        'ripple': 'ripple 1s ease-out'
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        tilt: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        modalEnter: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        modalContentEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        spinSlow: {
+                            '0%': { transform: 'translate(-50%, -50%) rotate(0deg)' },
+                            '100%': { transform: 'translate(-50%, -50%) rotate(360deg)' }
+                        },
+                        bounceSlow: {
+                            '0%, 100%': { transform: 'translate(-50%, -50%) scale(1)' },
+                            '50%': { transform: 'translate(-50%, -50%) scale(1.05)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reuse all styles from homepage */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        /* UNIQUE HERO DESIGN - GEOMETRIC MODERN */
+        .hero-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F9F7F3 0%, #F4F1DE 50%, #E8E5D6 100%);
+            isolation: isolate;
+        }
+        
+        .dark .hero-container {
+            background: linear-gradient(135deg, #1A1A1A 0%, #262626 50%, #2D2D2D 100%);
+        }
+        
+        /* Geometric Background Pattern */
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(224, 122, 95, 0.03) 0px,
+                    rgba(224, 122, 95, 0.03) 1px,
+                    transparent 1px,
+                    transparent 60px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(129, 178, 154, 0.03) 0px,
+                    rgba(129, 178, 154, 0.03) 1px,
+                    transparent 1px,
+                    transparent 60px
+                );
+            z-index: 0;
+        }
+        
+        .dark .hero-bg-pattern {
+            background-image: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(224, 122, 95, 0.08) 0px,
+                    rgba(224, 122, 95, 0.08) 1px,
+                    transparent 1px,
+                    transparent 60px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(129, 178, 154, 0.08) 0px,
+                    rgba(129, 178, 154, 0.08) 1px,
+                    transparent 1px,
+                    transparent 60px
+                );
+        }
+        
+        /* Animated Gradient Orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #E07A5F 0%, rgba(224, 122, 95, 0) 70%);
+            top: -200px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #81B29A 0%, rgba(129, 178, 154, 0) 70%);
+            bottom: -150px;
+            left: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+            animation-delay: 2s;
+        }
+        
+        
+        
+       
+       
+        /* Main Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Contact Visualization */
+        .contact-visual {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+        }
+        
+        .visual-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spinSlow 20s linear infinite;
+        }
+        
+        .ring-1 {
+            width: 280px;
+            height: 280px;
+            border-color: rgba(224, 122, 95, 0.2);
+            animation-duration: 25s;
+        }
+        
+        .ring-2 {
+            width: 220px;
+            height: 220px;
+            border-color: rgba(129, 178, 154, 0.2);
+            animation-duration: 20s;
+            animation-direction: reverse;
+        }
+        
+        .ring-3 {
+            width: 160px;
+            height: 160px;
+            border-color: rgba(109, 104, 117, 0.2);
+            animation-duration: 15s;
+        }
+        
+        .visual-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: #E07A5F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.3);
+            animation: bounceSlow 2s infinite;
+        }
+        
+        .dark .visual-center {
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.5);
+        }
+        
+        /* Contact Points */
+        .contact-point {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E07A5F;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dark .contact-point {
+            background: #262626;
+            color: #E07A5F;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-point:hover {
+            transform: scale(1.1);
+            color: white;
+            background: #E07A5F;
+        }
+        
+        .point-1 {
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .point-2 {
+            top: 50%;
+            right: 10%;
+            animation: float 4s ease-in-out infinite 0.5s;
+        }
+        
+        .point-3 {
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 4s ease-in-out infinite 1s;
+        }
+        
+        .point-4 {
+            top: 50%;
+            left: 10%;
+            animation: float 4s ease-in-out infinite 1.5s;
+        }
+        
+        /* Stats Counter */
+        .stat-counter {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #E07A5F, #81B29A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .dark .stat-counter {
+            background: linear-gradient(135deg, #E07A5F, #81B29A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        
+        /* Buttons for Hero Section */
+        .btn-primary {
+            background: linear-gradient(135deg, #E07A5F, #D1664A);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(224, 122, 95, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #E07A5F;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #E07A5F;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-outline:hover {
+            background: #E07A5F;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Adjustments for Hero */
+        @media (max-width: 768px) {
+            .contact-visual {
+                width: 280px;
+                height: 280px;
+                margin-top: 2rem;
+            }
+            
+            .visual-ring {
+                display: block !important; /* Force display on mobile */
+            }
+            
+            .ring-1 {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .ring-2 {
+                width: 190px;
+                height: 190px;
+            }
+            
+            .ring-3 {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .visual-center {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+            
+            .contact-point {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-shape {
+                display: none;
+            }
+            
+            .connection-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-visual {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .ring-1 {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .ring-2 {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .ring-3 {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .visual-center {
+                width: 70px;
+                height: 70px;
+                font-size: 1.25rem;
+            }
+            
+            .contact-point {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Unique Card Design */
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .event-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .event-card:hover::before {
+            opacity: 1;
+        }
+        
+        /* Geometric Background Pattern */
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.08) 0%, transparent 55%);
+        }
+        
+        .dark .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.12) 0%, transparent 55%);
+        }
+        
+        /* Custom Button */
+        .btn-magnetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-magnetic:hover {
+            background: #D1664A;
+            transform: scale(1.05);
+        }
+        
+        .btn-magnetic::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn-magnetic:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        /* Navigation Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dropdown-menu {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        [dir="rtl"] .dropdown-menu {
+            left: auto;
+            right: 0;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #4B5563;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .dark .dropdown-item {
+            color: #D1D5DB;
+        }
+        
+        .dropdown-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+            padding-left: 1.75rem;
+        }
+        
+        [dir="rtl"] .dropdown-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 1.75rem;
+        }
+        
+        .dark .dropdown-item:hover {
+            background: #374151;
+        }
+        
+        .dropdown-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        [dir="rtl"] .dropdown-item i {
+            margin-right: 0;
+            margin-left: 0.75rem;
+        }
+        
+        /* Navigation */
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        
+        [dir="rtl"] .nav-item::after {
+            left: auto;
+            right: 0;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        /* Stats Counter */
+        .stat-item {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .stat-item::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #E07A5F;
+            font-size: 0.75rem;
+        }
+        
+        [dir="rtl"] .stat-item::before {
+            left: auto;
+            right: 0;
+        }
+        
+        [dir="rtl"] .stat-item {
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+        
+        /* Social Media Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #374151;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icon i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(224, 122, 95, 0.3);
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] .flip-rtl {
+            transform: scaleX(-1);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* Section Dividers */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E07A5F, transparent);
+            margin: 4rem 0;
+        }
+        
+        .dark .section-divider {
+            background: linear-gradient(90deg, transparent, #81B29A, transparent);
+        }
+        
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            border-left: 4px solid #E07A5F;
+        }
+        
+        [dir="rtl"] .testimonial-card {
+            border-left: none;
+            border-right: 4px solid #E07A5F;
+        }
+        
+        .dark .testimonial-card {
+            background: #262626;
+            border-left-color: #81B29A;
+        }
+        
+        [dir="rtl"] .dark .testimonial-card {
+            border-right-color: #81B29A;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            font-size: 4rem;
+            font-family: serif;
+            color: #E07A5F;
+            opacity: 0.2;
+        }
+        
+        [dir="rtl"] .testimonial-card::before {
+            left: auto;
+            right: 1rem;
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            animation-delay: 4s;
+        }
+        
+        /* Mobile Dropdown */
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-dropdown-content.show {
+            max-height: 300px;
+        }
+        
+        /* Auth Buttons */
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .auth-btn.login:hover {
+            border-color: #E07A5F;
+            color: #E07A5F;
+        }
+        
+        .auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .auth-btn.signup:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        
+        /* Toggle Buttons Compact */
+        .toggle-compact {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+        }
+        
+        .toggle-btn:hover {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        
+        .dark .toggle-btn:hover {
+            background: #4B5563;
+            color: #E5E7EB;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        /* Mobile Menu RTL Fixes */
+        [dir="rtl"] .mobile-dropdown-content {
+            padding-right: 2rem;
+            padding-left: 0;
+        }
+        
+        /* Fix for dropdown arrows in RTL */
+        [dir="rtl"] .dropdown > button i {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+        
+        /* Mobile menu RTL fixes */
+        [dir="rtl"] .mobile-dropdown-btn i {
+            transform: rotate(180deg);
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content.show ~ .mobile-dropdown-btn i {
+            transform: rotate(0deg);
+        }
+        
+        /* Navigation spacing */
+        .nav-spacing {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        /* Auth buttons container spacing */
+        .auth-buttons-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* Desktop navigation container */
+        .desktop-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .dark #mobile-menu {
+            background: #1A1A1A;
+            border-color: #404040;
+        }
+
+        #mobile-menu:not(.hidden) {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Mobile menu items */
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+
+        .dark .mobile-menu-item {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-menu-item:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+            padding-left: 2rem;
+        }
+
+        .dark .mobile-menu-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-menu-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        /* Mobile auth buttons */
+        .mobile-auth-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin: 0.25rem;
+            border: 1px solid transparent;
+        }
+
+        .mobile-auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+
+        .dark .mobile-auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+
+        .mobile-auth-btn.login:hover {
+            background-color: #E07A5F;
+            color: white;
+            border-color: #E07A5F;
+        }
+
+        .mobile-auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+
+        .mobile-auth-btn.signup:hover {
+            background: #D1664A;
+        }
+
+        /* Lock body scroll when menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Mobile dropdown items */
+        .mobile-dropdown-item {
+            display: block;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.95rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F9FAFB;
+        }
+
+        .dark .mobile-dropdown-item {
+            color: #9CA3AF;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-dropdown-item:hover {
+            color: #E07A5F;
+            background-color: #F9FAFB;
+            padding-left: 3rem;
+        }
+
+        .dark .mobile-dropdown-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-dropdown-item:hover {
+            padding-left: 2.5rem;
+            padding-right: 3rem;
+        }
+        
+        /* New Contact Page Specific Styles */
+        .contact-hero-bg {
+            background: linear-gradient(135deg, rgba(244, 241, 222, 0.9) 0%, rgba(249, 247, 243, 0.95) 100%), 
+           url('assest/img.jpg');            background-size: cover;
+            background-position: center;
+        }
+        
+        .dark .contact-hero-bg {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(38, 38, 38, 0.98) 100%), 
+                        url('assest/img.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #E5E5E5;
+            height: 100%;
+        }
+        
+        .dark .contact-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .contact-card:hover {
+            border-color: #E07A5F;
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .contact-icon.terracotta {
+            background: rgba(224, 122, 95, 0.1);
+            color: #E07A5F;
+        }
+        
+        .contact-icon.sage {
+            background: rgba(129, 178, 154, 0.1);
+            color: #81B29A;
+        }
+        
+        .contact-icon.dusk {
+            background: rgba(109, 104, 117, 0.1);
+            color: #6D6875;
+        }
+        
+        .dark .contact-icon.terracotta {
+            background: rgba(224, 122, 95, 0.2);
+        }
+        
+        .dark .contact-icon.sage {
+            background: rgba(129, 178, 154, 0.2);
+        }
+        
+        .dark .contact-icon.dusk {
+            background: rgba(109, 104, 117, 0.2);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #4B5563;
+        }
+        
+        .dark .form-label {
+            color: #D1D5DB;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+            color: #2D2D2D;
+        }
+        
+        .dark .form-input {
+            background: #374151;
+            border-color: #4B5563;
+            color: #E5E5E5;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #E07A5F;
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+        }
+        
+        .dark .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+        }
+        
+        .form-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 0.75rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+            resize: vertical;
+            background: white;
+            color: #2D2D2D;
+        }
+        
+        .dark .form-textarea {
+            background: #374151;
+            border-color: #4B5563;
+            color: #E5E5E5;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #E07A5F;
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+        }
+        
+        .dark .form-textarea:focus {
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+        }
+        
+        /* Map Container */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 400px;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .map-container {
+            border-color: #404040;
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: rgba(129, 178, 154, 0.1);
+            border: 1px solid #81B29A;
+            color: #2E7D32;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .dark .success-message {
+            background: rgba(129, 178, 154, 0.2);
+            color: #81C784;
+        }
+        
+        /* Error Message */
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #F44336;
+            color: #D32F2F;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .dark .error-message {
+            background: rgba(244, 67, 54, 0.2);
+            color: #EF9A9A;
+        }
+        
+        /* Checkbox and Radio Styles */
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-checkbox input {
+            margin-right: 0.5rem;
+        }
+        
+        [dir="rtl"] .form-checkbox input {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+<i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-display font-bold tracking-tight text-slate dark:text-white">Groww</span>
+                        <span class="text-2xl font-display font-bold tracking-tight text-terracotta">Events</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden xl:flex items-center">
+                    <div class="desktop-nav-container">
+                        <!-- Navigation Items -->
+                        <div class="nav-spacing">
+                            <!-- Home Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Home <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="index.html" class="dropdown-item">
+                                        <i class="fas fa-home"></i>
+                                        Home 1
+                                    </a>
+                                    <a href="Home 2.html" class="dropdown-item">
+                                        <i class="fas fa-home"></i>
+                                        Home 2
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- About -->
+                            <a href="About.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                About
+                            </a>
+                            
+                             <!-- Services -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Services <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Event.html" class="dropdown-item">
+                                        <i class="fas fa-star"></i>
+                                        Event Planning
+                                    </a>
+                                    <a href="Bday.html" class="dropdown-item">
+                                        <i class="fas fa-cake"></i>
+                                        Birthday Party
+                                    </a>
+                                    <a href="wedding.html" class="dropdown-item">
+                                        <i class="fas fa-heart"></i>
+                                        Wedding Services
+                                    </a>
+                                    <a href="Corporate.html" class="dropdown-item">
+                                        <i class="fas fa-building"></i>
+                                        Corporate Events
+                                    </a>
+                                    <a href="Marketing.html" class="dropdown-item">
+                                        <i class="fas fa-bullhorn"></i>
+                                        Marketing Events
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Blog -->
+                            <a href="Blog.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Blog
+                            </a>
+                            
+                            <!-- Pricing -->
+                            <a href="Pricing.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Pricing
+                            </a>
+                            
+                            <!-- Contact Us (Active) -->
+                            <a href="Contact.html" class="nav-item font-medium text-terracotta transition relative">
+                                Contact 
+                                <span class="absolute bottom-0 left-0 w-full h-2px bg-terracotta"></span>
+                            </a>
+                            
+                            <!-- Dashboard Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Dashboard <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Admin.html" class="dropdown-item">
+                                        <i class="fas fa-user-shield"></i>
+                                        Admin
+                                    </a>
+                                    <a href="Client.html" class="dropdown-item">
+                                        <i class="fas fa-user"></i>
+                                        Client
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Auth Buttons -->
+                        <div class="flex items-center gap-3 ml-8">
+                            <a href="Login.html" class="auth-btn login">
+                                Login
+                            </a>
+                            <a href="Signup.html" class="auth-btn signup">
+                                Sign Up
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Compact Theme & Language Toggle -->
+                    <div class="flex gap-2 ml-4">
+                        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-toggle" class="xl:hidden text-slate dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="xl:hidden hidden">
+                <!-- Home -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="index.html" class="mobile-dropdown-item">Home 1</a>
+                        <a href="Home 2.html" class="mobile-dropdown-item">Home 2</a>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <a href="About.html" class="mobile-menu-item">About</a>
+                
+                <!-- Services -->
+                 <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Services</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Event.html" class="mobile-dropdown-item">Event Planning</a>
+                        <a href="Bday.html" class="mobile-dropdown-item">Birthday Party</a>
+                        <a href="wedding.html" class="mobile-dropdown-item">Wedding Services</a>
+                        <a href="Corporate.html" class="mobile-dropdown-item">Corporate Events</a>
+                        <a href="Marketing.html" class="mobile-dropdown-item">Marketing Events</a>
+                    </div>
+                </div>
+                
+                <!-- Blog -->
+                <a href="Blog.html" class="mobile-menu-item">Blog</a>
+                
+                <!-- Pricing -->
+                <a href="Pricing.html" class="mobile-menu-item">Pricing</a>
+                
+                <!-- Contact Us (Active) -->
+                <a href="Contact.html" class="mobile-menu-item bg-terracotta/10 text-terracotta">
+                    <span class="font-semibold">Contact</span>
+                </a>
+                
+                <!-- Dashboard -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Admin.html" class="mobile-dropdown-item">Admin</a>
+                        <a href="Client.html" class="mobile-dropdown-item">Client</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 p-6">
+                    <a href="Login.html" class="mobile-auth-btn login flex-1 text-center">
+                        Login
+                    </a>
+                    <a href="Signup.html" class="mobile-auth-btn signup flex-1 text-center">
+                        Sign Up
+                    </a>
+                </div>
+                
+                <!-- Mobile Toggle Buttons -->
+                <div class="flex justify-center gap-3 p-6 border-t border-gray-200 dark:border-gray-800">
+                    <button id="theme-toggle-mobile" class="toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="rtl-toggle-mobile" class="toggle-btn">
+                        ⇄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section class="hero-container pt-32 pb-20 md:pb-32 relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    
+    <!-- Geometric Shapes -->
+    <div class="hero-shape shape-1"></div>
+    <div class="hero-shape shape-2"></div>
+    <div class="hero-shape shape-3"></div>
+    
+    <!-- Connection Lines -->
+    <div class="connection-line line-1"></div>
+    <div class="connection-line line-2"></div>
+    
+    <div class="container mx-auto px-4 sm:px-6 hero-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <!-- Left Content -->
+            <div class="animate-slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-terracotta/10 dark:bg-terracotta/20 rounded-full mb-6">
+                    <i class="fas fa-comment-dots text-terracotta"></i>
+                    <span class="text-terracotta font-medium">Let's Connect</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 flex flex-wrap items-center gap-2">
+                    <span>Where Events</span>
+                    <span class="text-terracotta">Became</span>
+                    <span class="text-slate dark:text-white">Experiences</span>
+                </h1>
+                
+                <p class="text-xl text-dusk dark:text-gray-300 mb-8 max-w-xl">
+                    Every great event begins with a conversation. Share your vision, and we'll craft an experience that exceeds expectations.
+                </p>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div class="text-center">
+                        <div class="stat-counter mb-2">24h</div>
+                        <div class="text-dusk dark:text-gray-400">Response Time</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="stat-counter mb-2">90%</div>
+                        <div class="text-dusk dark:text-gray-400">Free Consultation</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="stat-counter mb-2">50+</div>
+                        <div class="text-dusk dark:text-gray-400">Events/Yr</div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact-form" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </a>
+                    <a href="tel:+15551234567" class="btn-outline">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Visual -->
+            <div class="animate-slide-in" style="animation-delay: 0.2s">
+                <div class="contact-visual">
+                    <!-- Animated Rings -->
+                    <div class="visual-ring ring-1"></div>
+                    <div class="visual-ring ring-2"></div>
+                    <div class="visual-ring ring-3"></div>
+                    
+                    <!-- Center Icon -->
+                    <div class="visual-center">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    
+                    <!-- Contact Points -->
+                    <div class="contact-point point-1" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-point point-2" title="Phone">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-point point-3" title="Location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-point point-4" title="Schedule">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Contact Information -->
+    <section id="contact-info" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Get in</span>
+                    <span class="text-terracotta"> Touch</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Choose the way that works best for you. We're here to help bring your vision to life.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Contact Card 1 -->
+                <div class="contact-card animate-slide-in">
+                    <div class="contact-icon terracotta">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Call Us</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Speak directly with our event consultants for immediate assistance.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span class="font-medium">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="text-sm text-dusk dark:text-gray-500">Mon-Fri: 9:00 AM - 6:00 PM EST</div>
+                    </div>
+                    <a href="tel:+15551234567" class="inline-block mt-4 text-terracotta font-medium hover:text-terracotta/80 transition">
+                        Call Now <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Contact Card 2 -->
+                <div class="contact-card animate-slide-in" style="animation-delay: 0.1s">
+                    <div class="contact-icon sage">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Email Us</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Send us details about your event and we'll get back to you within 24 hours.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-sage mr-3"></i>
+                            <span class="font-medium">hello@Groww Events.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-sage mr-3"></i>
+                            <span class="font-medium">inquiries@Groww Events.com</span>
+                        </div>
+                    </div>
+                    <a href="mailto:hello@Groww Events.com" class="inline-block mt-4 text-sage font-medium hover:text-sage/80 transition">
+                        Send Email <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Contact Card 3 -->
+                <div class="contact-card animate-slide-in" style="animation-delay: 0.2s">
+                    <div class="contact-icon dusk">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Visit Us</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Schedule an in-person consultation at our creative studio.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-dusk mt-1 mr-3"></i>
+                            <span>123 Event Street, Creative District<br>New York, NY 10001</span>
+                        </div>
+                        <div class="text-sm text-dusk dark:text-gray-500">By appointment only</div>
+                    </div>
+                    <a href="#map" class="inline-block mt-4 text-dusk font-medium hover:text-dusk/80 transition">
+                        View Map <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Office Hours -->
+            <div class="max-w-2xl mx-auto bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 animate-slide-in" style="animation-delay: 0.3s">
+                <h3 class="text-2xl font-bold mb-6 text-center">Office Hours</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="text-center">
+                        <div class="text-lg font-bold text-terracotta mb-2">Main Office</div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between">
+                                <span>Monday - Friday</span>
+                                <span class="font-medium">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Saturday</span>
+                                <span class="font-medium">10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday</span>
+                                <span class="font-medium">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-lg font-bold text-sage mb-2">Emergency Support</div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between">
+                                <span>24/7 Event Support</span>
+                                <span class="font-medium">+1 (555) 987-6543</span>
+                            </div>
+                            <div class="text-sm text-dusk dark:text-gray-400 mt-4">
+                                For urgent event-day issues only
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="animate-slide-in">
+                    <h2 class="text-4xl font-display font-bold mb-2">
+                        <span class="text-slate dark:text-white">Send Us a</span>
+                        <span class="text-terracotta"> Comment</span>
+                    </h2>
+                    <p class="text-dusk dark:text-gray-300 mb-8">
+                        Fill out the form below and we'll get back to you as soon as possible.
+                    </p>
+                    
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="success-message" class="success-message">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span>Thank you for your message! We'll get back to you within 24 hours.</span>
+                    </div>
+                    
+                    <!-- Error Message (Hidden by default) -->
+                    <div id="error-message" class="error-message">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span>There was an error sending your message. Please try again or contact us directly.</span>
+                    </div>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label for="first-name" class="form-label">First Name *</label>
+                                <input type="text" id="first-name" name="first-name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name" class="form-label">Last Name *</label>
+                                <input type="text" id="last-name" name="last-name" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-type" class="form-label">Event Type *</label>
+                            <select id="event-type" name="event-type" class="form-input" required>
+                                <option value="" disabled selected>Select event type</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="product-launch">Product Launch</option>
+                                <option value="conference">Conference</option>
+                                <option value="brand-activation">Brand Activation</option>
+                                <option value="social">Social Event</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-date" class="form-label">Estimated Event Date</label>
+                            <input type="date" id="event-date" name="event-date" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget" class="form-label">Estimated Budget</label>
+                            <select id="budget" name="budget" class="form-input">
+                                <option value="" selected>Select budget range</option>
+                                <option value="under-10k">Under $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="25k-50k">$25,000 - $50,000</option>
+                                <option value="50k-100k">$50,000 - $100,000</option>
+                                <option value="over-100k">Over $100,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Tell Us About Your Event *</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Please describe your event vision, goals, and any specific requirements..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <label for="newsletter" class="text-dusk dark:text-gray-300">Subscribe to our newsletter for event tips and inspiration</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-magnetic w-full font-medium px-8 py-4 rounded-lg text-center">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                        
+                        <p class="text-sm text-dusk dark:text-gray-400 text-center">
+                            By submitting this form, you agree to our <a href="#" class="text-terracotta hover:underline">Privacy Policy</a>.
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- Map & FAQ -->
+                <div class="space-y-8">
+                    <!-- Map -->
+                    <div class="animate-slide-in" style="animation-delay: 0.1s">
+    <h3 class="text-2xl font-bold mb-4">Our California Location</h3>
+    <div class="map-container w-full overflow-hidden rounded-lg shadow-lg">
+        <!-- Responsive Google Maps iframe -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100940.17073712617!2d-122.50764019400013!3d37.75767927507532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1694567890123!5m2!1sen!2sus" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Google Maps showing our California location in San Francisco">
+        </iframe>
+    </div>
+<div class="mt-12"></div>
+
+                    
+                   <!-- FAQ -->
+                    <div class="animate-slide-in" style="animation-delay: 0.2s">
+                        <h3 class="text-2xl font-bold mb-6">Frequently Asked Questions</h3>
+                        <div class="space-y-4">
+                            <!-- FAQ Item 1 -->
+                            <div class="event-card p-6">
+                                <h4 class="font-bold mb-2 flex items-center">
+                                    <i class="fas fa-question-circle text-terracotta mr-3"></i>
+                                    How soon will you respond to my inquiry?
+                                </h4>
+                                <p class="text-dusk dark:text-gray-400 text-sm">
+                                    We respond to all inquiries within 24 hours during business days. For urgent matters, please call our emergency support line.
+                                </p>
+                            </div>
+                            
+                            <!-- FAQ Item 2 -->
+                            <div class="event-card p-6">
+                                <h4 class="font-bold mb-2 flex items-center">
+                                    <i class="fas fa-question-circle text-sage mr-3"></i>
+                                    Is the initial consultation free?
+                                </h4>
+                                <p class="text-dusk dark:text-gray-400 text-sm">
+                                    Yes! We offer a complimentary 30-minute consultation to discuss your event vision and see if we're the right fit for your needs.
+                                </p>
+                            </div>
+                            
+                            <!-- FAQ Item 3 -->
+                            <div class="event-card p-6">
+                                <h4 class="font-bold mb-2 flex items-center">
+                                    <i class="fas fa-question-circle text-dusk mr-3"></i>
+                                    Do you work with international clients?
+                                </h4>
+                                <p class="text-dusk dark:text-gray-400 text-sm">
+                                    Absolutely! We've organized events in over 15 countries and can work remotely or travel to your location as needed.
+                                </p>
+                            </div>
+                            
+                            <!-- NEW FAQ Item 4 - Added here -->
+                            <div class="event-card p-6">
+                                <h4 class="font-bold mb-2 flex items-center">
+                                    <i class="fas fa-question-circle text-amber-500 mr-3"></i>
+                                    How far in advance should I book your services?
+                                </h4>
+                                <p class="text-dusk dark:text-gray-400 text-sm">
+                                    We recommend booking at least 3-6 months in advance for optimal planning. For larger events, 6-12 months is ideal. However, we also accommodate last-minute requests when availability permits.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 text-center">
+                            <a href="#" class="inline-flex items-center text-terracotta font-medium hover:text-terracotta/80 transition">
+                                View All FAQs
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-slate dark:bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    Ready to Start Your
+                    <span class="text-terracotta">Event Journey</span>
+                    ?
+                </h2>
+                <p class="text-xl opacity-90 mb-12">
+                    Schedule a free consultation with our event specialists today. Let's transform your vision into reality.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact-form" class="btn-magnetic font-medium px-8 py-4 rounded-lg text-center">
+                        <i class="fas fa-calendar-check mr-2"></i> Book Consultation
+                    </a>
+                    <a href="tel:+15551234567" class="px-8 py-4 border-2 border-white/30 rounded-lg font-medium text-center hover:bg-white/10 transition">
+                        <i class="fas fa-phone-alt mr-2"></i> Call Now
+                    </a>
+                </div>
+                
+                <div class="mt-12 pt-8 border-t border-white/20">
+                    <p class="opacity-80">
+                        Prefer to connect on social media? Follow us for event inspiration and updates.
+                    </p>
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Homepage) -->
+    <footer class="py-16 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-terracotta rounded flex items-center justify-center">
+                            <i class="fas fa-glass-cheers text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold text-white">Groww</span>
+                            <span class="text-2xl font-display font-bold text-terracotta">Events</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 opacity-80">
+                        Crafting meaningful events through thoughtful design and exceptional execution since 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+               <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-terracotta transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-terracotta transition">About</a></li>
+                        <li><a href="Event.html" class="hover:text-terracotta transition">Events</a></li>
+                        <li><a href="Blog.html" class="hover:text-terracotta transition">Blog</a></li>
+                        <li><a href="Pricing.html" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="hover:text-terracotta transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#process" class="hover:text-terracotta transition">Minimalist Events</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Luxury Weddings</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Corporate Design</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Brand Experiences</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Conference Planning</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Virtual Events</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-terracotta mt-1 mr-3"></i>
+                            <span>123 Event Street, Creative District, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-terracotta mr-3"></i>
+                            <span>hello@Groww Events.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-terracotta mr-3"></i>
+                            <span>Mon - Fri: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm opacity-75">&copy; 2023 Groww Events. All rights reserved. Crafted with <i class="fas fa-heart text-terracotta mx-1"></i> and purpose.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-sm hover:text-terracotta transition">Privacy Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Terms of Service</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Cookie Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript (Same functionality as homepage with added form handling) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle?.querySelector('.fa-moon');
+            const themeIconSun = themeToggle?.querySelector('.fa-sun');
+            
+            themeToggle?.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon?.classList.add('hidden');
+                    themeIconSun?.classList.remove('hidden');
+                    themeToggle.classList.add('active');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon?.classList.remove('hidden');
+                    themeIconSun?.classList.add('hidden');
+                    themeToggle.classList.remove('active');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon?.classList.add('hidden');
+                themeIconSun?.classList.remove('hidden');
+                themeToggle?.classList.add('active');
+            }
+            
+            // RTL Toggle
+            const rtlToggle = document.getElementById('rtl-toggle');
+            
+            rtlToggle?.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                rtlToggle.textContent = '⇄';
+                rtlToggle.classList.add('active');
+            }
+            
+            // Mobile Menu - Simple Toggle with Background Lock
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const body = document.body;
+            
+            mobileToggle?.addEventListener('click', () => {
+                const isOpening = mobileMenu.classList.contains('hidden');
+                
+                if (isOpening) {
+                    // Open menu
+                    mobileMenu.classList.remove('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                    
+                    // Lock background scrolling
+                    body.classList.add('menu-open');
+                } else {
+                    // Close menu
+                    mobileMenu.classList.add('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    
+                    // Unlock background scrolling
+                    body.classList.remove('menu-open');
+                }
+            });
+            
+            // Close mobile menu when clicking on links
+            document.querySelectorAll('#mobile-menu a, #mobile-menu .mobile-dropdown-btn').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Don't close if it's a dropdown toggle button
+                    if (!e.target.closest('.mobile-dropdown-btn')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        
+                        // Unlock background scrolling
+                        body.classList.remove('menu-open');
+                    }
+                });
+            });
+            
+            // Mobile Dropdowns
+            document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const dropdown = e.target.closest('.mobile-dropdown');
+                    const content = dropdown.querySelector('.mobile-dropdown-content');
+                    const icon = dropdown.querySelector('.fa-chevron-down');
+                    
+                    content.classList.toggle('show');
+                    if (document.documentElement.dir === 'rtl') {
+                        icon.style.transform = content.classList.contains('show') ? 'rotate(0deg)' : 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+                    }
+                });
+            });
+            
+            // Mobile Theme Toggle
+            const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
+            mobileThemeToggle?.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            });
+            
+            // Mobile RTL Toggle
+            const mobileRtlToggle = document.getElementById('rtl-toggle-mobile');
+            mobileRtlToggle?.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    mobileRtlToggle.textContent = '⇄';
+                    rtlToggle.textContent = '⇄';
+                    mobileRtlToggle.classList.remove('active');
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    mobileRtlToggle.textContent = '⇄';
+                    rtlToggle.textContent = '⇄';
+                    mobileRtlToggle.classList.add('active');
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    // Don't prevent default for form anchor since we want to show form validation
+                    if (this.getAttribute('href') !== '#contact-form') {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            window.scrollTo({
+                                top: target.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                    
+                    // Close mobile menu if open
+                    mobileMenu?.classList.add('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    
+                    // Unlock background scrolling
+                    body.classList.remove('menu-open');
+                });
+            });
+            
+            // Magnetic button effect
+            document.querySelectorAll('.btn-magnetic').forEach(button => {
+                button.addEventListener('mousemove', (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    button.style.setProperty('--x', `${x}px`);
+                    button.style.setProperty('--y', `${y}px`);
+                });
+            });
+            
+            // Social media hover effects
+            document.querySelectorAll('.social-icon').forEach(icon => {
+                icon.addEventListener('mouseenter', () => {
+                    icon.style.transform = 'translateY(-5px) scale(1.1)';
+                });
+                
+                icon.addEventListener('mouseleave', () => {
+                    icon.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Update RTL button text for mobile if RTL is already set
+            if (localStorage.getItem('dir') === 'rtl') {
+                const mobileRtlBtn = document.getElementById('rtl-toggle-mobile');
+                if (mobileRtlBtn) {
+                    mobileRtlBtn.textContent = '⇄';
+                    mobileRtlBtn.classList.add('active');
+                }
+            }
+            
+            // Form Submission Handling
+            const contactForm = document.getElementById('contact-form');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Hide any previous messages
+                    successMessage.style.display = 'none';
+                    errorMessage.style.display = 'none';
+                    
+                    // Basic form validation
+                    const firstName = document.getElementById('first-name').value;
+                    const lastName = document.getElementById('last-name').value;
+                    const email = document.getElementById('email').value;
+                    const eventType = document.getElementById('event-type').value;
+                    const message = document.getElementById('message').value;
+                    
+                    if (!firstName || !lastName || !email || !eventType || !message) {
+                        // Show error message
+                        errorMessage.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Validate email format
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        errorMessage.style.display = 'block';
+                        return;
+                    }
+                    
+                    // In a real implementation, you would send the form data to a server here
+                    // For this example, we'll simulate a successful submission
+                    
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        contactForm.reset();
+                    }, 3000);
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                });
+            }
+            
+            // Set minimum date for event date picker to today
+            const eventDateInput = document.getElementById('event-date');
+            if (eventDateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                eventDateInput.min = today;
+            }
+            
+            // Focus on form when clicking "Send Message" button from hero
+            document.querySelectorAll('a[href="#contact-form"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const form = document.getElementById('contact-form');
+                    if (form) {
+                        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        // Focus on first input
+                        const firstInput = form.querySelector('input, select, textarea');
+                        if (firstInput) {
+                            firstInput.focus();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

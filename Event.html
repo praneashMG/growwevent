@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Planning Services | Groww Events</title>
+     <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="Professional event planning services for weddings, corporate events, brand activations, and special occasions.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="event planning, wedding planning, corporate events, party planning, event management">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'modal-enter': 'modalEnter 0.3s ease-out',
+                        'modal-content': 'modalContentEnter 0.3s ease-out',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        tilt: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        modalEnter: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        modalContentEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Styles - Same as home page */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        /* Event Planning Specific Styles */
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+            position: relative;
+        }
+        
+        .dark .service-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .planning-step {
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .planning-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #E07A5F, #81B29A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+        
+        .planning-step.step-1::before { content: '1'; }
+        .planning-step.step-2::before { content: '2'; }
+        .planning-step.step-3::before { content: '3'; }
+        .planning-step.step-4::before { content: '4'; }
+        .planning-step.step-5::before { content: '5'; }
+        .planning-step.step-6::before { content: '6'; }
+        
+        [dir="rtl"] .planning-step {
+            padding-left: 0;
+            padding-right: 3rem;
+        }
+        
+        [dir="rtl"] .planning-step::before {
+            left: auto;
+            right: 0;
+        }
+        
+        .price-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .price-card.popular {
+            border-color: #E07A5F;
+            transform: scale(1.05);
+        }
+        
+       .price-card.popular::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #E07A5F;
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 10;          /* FIX: shows above card */
+    white-space: nowrap; /* FIX: no wrapping */
+}
+
+        
+        .dark .price-card.popular {
+            border-color: #81B29A;
+        }
+        
+        .dark .price-card.popular::before {
+            background: #81B29A;
+        }
+        
+        .checkmark-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkmark-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #81B29A;
+            font-weight: bold;
+        }
+        
+        [dir="rtl"] .checkmark-list li {
+            padding-left: 0;
+            padding-right: 2rem;
+        }
+        
+        [dir="rtl"] .checkmark-list li::before {
+            left: auto;
+            right: 0;
+        }
+        
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        /* Import all the same styles from home page */
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .event-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .event-card:hover::before {
+            opacity: 1;
+        }
+        
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.08) 0%, transparent 55%);
+        }
+        
+        .dark .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.12) 0%, transparent 55%);
+        }
+        
+        .btn-magnetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-magnetic:hover {
+            background: #D1664A;
+            transform: scale(1.05);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dropdown-menu {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #4B5563;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .dark .dropdown-item {
+            color: #D1D5DB;
+        }
+        
+        .dropdown-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+            padding-left: 1.75rem;
+        }
+        
+        .dark .dropdown-item:hover {
+            background: #374151;
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E07A5F, transparent);
+            margin: 4rem 0;
+        }
+        
+        .dark .section-divider {
+            background: linear-gradient(90deg, transparent, #81B29A, transparent);
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #374151;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(224, 122, 95, 0.3);
+        }
+        
+        /* Toggle Buttons */
+        .toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        /* Auth Buttons */
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .auth-btn.signup:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        
+        /* ====== MOBILE MENU FIXES ====== */
+        /* FIXED: Mobile Menu Styles */
+        #mobile-menu {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .dark #mobile-menu {
+            background: #1A1A1A;
+            border-color: #404040;
+        }
+
+        #mobile-menu.menu-open {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Mobile menu items */
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+
+        .dark .mobile-menu-item {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-menu-item:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+            padding-left: 2rem;
+        }
+
+        .dark .mobile-menu-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-menu-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        /* Mobile auth buttons */
+        .mobile-auth-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin: 0.25rem;
+            border: 1px solid transparent;
+        }
+
+        .mobile-auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+
+        .dark .mobile-auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+
+        .mobile-auth-btn.login:hover {
+            background-color: #E07A5F;
+            color: white;
+            border-color: #E07A5F;
+        }
+
+        .mobile-auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+
+        .mobile-auth-btn.signup:hover {
+            background: #D1664A;
+        }
+
+        /* Lock body scroll when menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Mobile dropdown items - FIXED */
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-dropdown-content.show {
+            max-height: 500px;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.95rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F9FAFB;
+        }
+
+        .dark .mobile-dropdown-item {
+            color: #9CA3AF;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-dropdown-item:hover {
+            color: #E07A5F;
+            background-color: #F9FAFB;
+            padding-left: 3rem;
+        }
+
+        .dark .mobile-dropdown-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-dropdown-item:hover {
+            padding-left: 2.5rem;
+            padding-right: 3rem;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+         /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* Mobile dropdown button arrows */
+        [dir="rtl"] .mobile-dropdown-btn i {
+            transform: rotate(180deg);
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content.show ~ .mobile-dropdown-btn i {
+            transform: rotate(0deg);
+        }
+        
+        /* Mobile Menu Toggle Button */
+        .mobile-dropdown-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .dark .mobile-dropdown-btn {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-dropdown-btn:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+        }
+
+        .dark .mobile-dropdown-btn:hover {
+            background-color: #374151;
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Navigation Header (Same as home page) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+<i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-display font-bold tracking-tight text-slate dark:text-white">Groww</span>
+                        <span class="text-2xl font-display font-bold tracking-tight text-terracotta">Events</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden xl:flex items-center">
+                    <div class="flex items-center gap-2">
+                        <!-- Navigation Items -->
+                        <div class="flex items-center gap-8">
+                            <!-- Home Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Home <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="index.html" class="dropdown-item">
+                                        <i class="mr-3 fas fa-home"></i>
+                                        Home 1
+                                    </a>
+                                    <a href="Home 2.html" class="dropdown-item">
+                                        <i class="mr-3 fas fa-home"></i>
+                                        Home 2
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- About -->
+                            <a href="About.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                About
+                            </a>
+                            
+                          <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Services <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Event.html" class="dropdown-item">
+                                        <i class="fas fa-star mr-2"></i>
+                                        Event Planning
+                                    </a>
+                                    <a href="Bday.html" class="dropdown-item">
+                                        <i class="fas fa-cake mr-2"></i>
+                                        Birthday Party
+                                    </a>
+                                    <a href="wedding.html" class="dropdown-item">
+                                        <i class="fas fa-heart mr-2"></i>
+                                        Wedding Services
+                                    </a>
+                                    <a href="Corporate.html" class="dropdown-item">
+                                        <i class="fas fa-building mr-2"></i>
+                                        Corporate Events
+                                    </a>
+                                    <a href="Marketing.html" class="dropdown-item">
+                                        <i class="fas fa-bullhorn mr-2"></i>
+                                        Marketing Events
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Blog -->
+                            <a href="Blog.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Blog
+                            </a>
+                            
+                            <!-- Pricing -->
+                            <a href="Pricing.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Pricing
+                            </a>
+                            
+                            <!-- Contact Us -->
+                            <a href="Contact.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Contact 
+                            </a>
+                            
+                            <!-- Dashboard Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Dashboard <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Admin.html" class="dropdown-item">
+                                        <i class="fas fa-user-shield mr-3"></i>
+                                        Admin
+                                    </a>
+                                    <a href="Client.html" class="dropdown-item">
+                                        <i class="fas fa-user mr-3"></i>
+                                        Client
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Auth Buttons -->
+                        <div class="flex items-center gap-3 ml-8">
+                            <a href="Login.html" class="auth-btn login">
+                                Login
+                            </a>
+                            <a href="Signup.html" class="auth-btn signup">
+                                Sign Up
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Compact Theme & Language Toggle -->
+                    <div class="flex gap-2 ml-4">
+                        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-toggle" class="xl:hidden text-slate dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu - FIXED STRUCTURE -->
+            <div id="mobile-menu" class="xl:hidden hidden">
+                <!-- Home -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="index.html" class="mobile-dropdown-item">Home 1</a>
+                        <a href="Home 2.html" class="mobile-dropdown-item">Home 2</a>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <a href="About.html" class="mobile-menu-item">About</a>
+                
+                <!-- Services -->
+                 <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn">
+                        <span>Services</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Event.html" class="mobile-dropdown-item">Event Planning</a>
+                        <a href="Bday.html" class="mobile-dropdown-item">Birthday Party</a>
+                        <a href="wedding.html" class="mobile-dropdown-item">Wedding Services</a>
+                        <a href="Corporate.html" class="mobile-dropdown-item">Corporate Events</a>
+                        <a href="Marketing.html" class="mobile-dropdown-item">Marketing Events</a>
+                    </div>
+                </div>
+                
+                <!-- Blog -->
+                <a href="Blog.html" class="mobile-menu-item">Blog</a>
+                
+                <!-- Pricing -->
+                <a href="Pricing.html" class="mobile-menu-item">Pricing</a>
+                
+                <!-- Contact Us -->
+                <a href="Contact.html" class="mobile-menu-item">Contact</a>
+                
+                <!-- Dashboard -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Admin.html" class="mobile-dropdown-item">Admin</a>
+                        <a href="Client.html" class="mobile-dropdown-item">Client</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 p-6">
+                    <a href="Login.html" class="mobile-auth-btn login flex-1 text-center">
+                        Login
+                    </a>
+                    <a href="Signup.html" class="mobile-auth-btn signup flex-1 text-center">
+                        Sign Up
+                    </a>
+                </div>
+                
+                <!-- Mobile Toggle Buttons -->
+                <div class="flex justify-center gap-3 p-6 border-t border-gray-200 dark:border-gray-800">
+                    <button id="theme-toggle-mobile" class="toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="rtl-toggle-mobile" class="toggle-btn">
+                        ⇄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+        <!-- Floating Elements -->
+        <div class="floating-element absolute top-20 left-10 w-24 h-24 bg-terracotta/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-sage/10 rounded-full blur-xl"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center px-4 py-2 bg-terracotta/10 dark:bg-terracotta/20 rounded-full mb-6">
+                    <span class="text-terracotta font-medium">Professional Event Development</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
+                    <span class="block">Transform Your</span>
+                    <span class="text-terracotta">Vision</span>
+                    <span class="block text-slate dark:text-white">Into Reality</span>
+                </h1>
+                
+                <p class="text-xl text-dusk dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                    From intimate gatherings to grand celebrations, we handle every detail with precision and creativity. 
+                    Let us bring your dream event to life while you enjoy the journey.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="#pricing" class="btn-magnetic font-medium px-8 py-4 rounded-lg text-center">
+                        <i class="fas fa-calendar-check mr-2"></i> View Our Packages
+                    </a>
+                    <a href="#contact-form" class="px-8 py-4 border-2 border-slate dark:border-gray-600 rounded-lg font-medium text-center hover:border-terracotta dark:hover:border-sage transition">
+                        <i class="fas fa-comments mr-2"></i> Free Consultation
+                    </a>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="flex flex-wrap justify-center gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-terracotta">500+</div>
+                        <div class="text-dusk dark:text-gray-400">Events Planned</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-terracotta">98%</div>
+                        <div class="text-dusk dark:text-gray-400">Client Satisfaction</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-terracotta">24/7</div>
+                        <div class="text-dusk dark:text-gray-400">Support Available</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-terracotta">50+</div>
+                        <div class="text-dusk dark:text-gray-400">Vendor Partners</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process -->
+    <section id="process" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Our Proven</span>
+                    <span class="text-terracotta"> Process</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    We follow a structured approach to ensure every event is perfectly planned and executed
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="service-card p-8">
+                    <div class="feature-icon bg-terracotta/10 text-terracotta mb-6">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">1. Discovery & Vision</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        We start by understanding your vision, goals, and preferences through in-depth consultations.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            Initial consultation & needs assessment
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            Budget planning & timeline creation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            Theme & concept development
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="service-card p-8">
+                    <div class="feature-icon bg-sage/10 text-sage mb-6">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">2. Design & Planning</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Our creative team develops detailed plans, designs, and layouts for your event.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-terracotta mr-2"></i>
+                            Venue selection & layout design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-terracotta mr-2"></i>
+                            Vendor coordination & management
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-terracotta mr-2"></i>
+                            Decor & visual design development
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="service-card p-8">
+                    <div class="feature-icon bg-dusk/10 text-dusk mb-6">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">3. Coordination & Execution</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        We manage all logistics and ensure flawless execution on the event day.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            Timeline management & coordination
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            On-site event management
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-sage mr-2"></i>
+                            Guest experience oversight
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <section id="service-categories" class="py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Our Event</span>
+                    <span class="text-terracotta"> Development Services</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Comprehensive planning services for every type of celebration
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Wedding Planning -->
+                <div id="wedding-services" class="service-card group">
+                    <div class="h-48 relative overflow-hidden">
+                        <img 
+                            src="assest/pla.jpg" 
+                            alt="Wedding ceremony"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="text-xl font-bold text-white">Wedding Planning</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dusk dark:text-gray-400 mb-4">
+                            Complete wedding planning from engagement to honeymoon. We handle every detail so you can enjoy your special day.
+                        </p>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Venue selection & booking
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Vendor coordination
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Design & decor planning
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Day-of coordination
+                            </li>
+                        </ul>
+                        <a href="#contact-form" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                            Get Wedding Quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Corporate Events -->
+                <div id="corporate-events" class="service-card group">
+                    <div class="h-48 relative overflow-hidden">
+                        <img 
+                            src="assest/pla1.jpg" 
+                            alt="Corporate conference"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="text-xl font-bold text-white">Corporate Events</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dusk dark:text-gray-400 mb-4">
+                            Professional event planning for businesses, from conferences and product launches to team-building retreats.
+                        </p>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Conference planning
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Product launches
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Team building events
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Annual galas & parties
+                            </li>
+                        </ul>
+                        <a href="#contact-form" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                            Corporate Inquiry <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Social Events -->
+                <div class="service-card group">
+                    <div class="h-48 relative overflow-hidden">
+                        <img 
+                            src="assest/pla2.jpg" 
+                            alt="Birthday party celebration"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="text-xl font-bold text-white">Social Events</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dusk dark:text-gray-400 mb-4">
+Memorable and delightful celebrations for life's special moments, from birthdays and anniversaries to holiday parties.                        </p>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Birthday celebrations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Anniversary parties
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Holiday gatherings
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-sage mr-2"></i>
+                                Milestone celebrations
+                            </li>
+                        </ul>
+                        <a href="#contact-form" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                            Plan Your Party <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Marketing Events -->
+                <div id="marketing-events" class="service-card group">
+                    <div class="h-48 relative overflow-hidden">
+                        <img 
+                            src="assest/pla3.jpg" 
+                            alt="Brand activation event"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="text-xl font-bold text-white">Marketing Events</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dusk dark:text-gray-400 mb-4">
+                            Creative brand activations and marketing events that engage audiences and create memorable experiences.
+                        </p>
+                        <ul class="space-y-2 text-sm mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Brand activations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Pop-up experiences
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Influencer events
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-terracotta mr-2"></i>
+                                Product sampling
+                            </li>
+                        </ul>
+                        <a href="#contact-form" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                            Marketing Inquiry <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section id="pricing" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Event</span>
+                    <span class="text-terracotta"> Plans</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Choose the perfect package for your event needs. All packages include our signature attention to detail.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Package -->
+                <div class="price-card relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Essential Planning</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Perfect for smaller, simpler events</p>
+                        <div class="text-4xl font-bold text-slate dark:text-white mb-2">$1,999<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">Minimum 50 guests</p>
+                    </div>
+                    
+                    <ul class="checkmark-list mb-8">
+                        <li>Initial consultation & vision planning</li>
+                        <li>Venue research (3 options)</li>
+                        <li>Vendor recommendations</li>
+                        <li>Timeline creation</li>
+                        <li>Basic design concept</li>
+                        <li class="text-gray-400 dark:text-gray-500 line-through">Vendor contract review</li>
+                        <li class="text-gray-400 dark:text-gray-500 line-through">Day-of coordination</li>
+                        <li class="text-gray-400 dark:text-gray-500 line-through">Full design execution</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 border-2 border-terracotta text-terracotta rounded-lg font-medium hover:bg-terracotta hover:text-white transition-colors">
+                        Choose Essential
+                    </button>
+                </div>
+                
+                <!-- Popular Package -->
+                <div class="price-card popular relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Premium Planning</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Our most popular package</p>
+                        <div class="text-4xl font-bold text-terracotta mb-2">$3,499<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">Up to 150 guests</p>
+                    </div>
+                    
+                    <ul class="checkmark-list mb-8">
+                        <li>Everything in Essential</li>
+                        <li>Comprehensive vendor management</li>
+                        <li>Full design concept & execution</li>
+                        <li>Contract review & negotiation</li>
+                        <li>Budget management</li>
+                        <li>Day-of coordination</li>
+                        <li>Two planning assistants</li>
+                        <li>Post-event follow-up</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 bg-terracotta text-white rounded-lg font-medium hover:bg-terracotta/90 transition-colors">
+                        Choose Premium
+                    </button>
+                </div>
+                
+                <!-- Luxury Package -->
+                <div class="price-card relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Luxury Experience</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Complete white-glove service</p>
+                        <div class="text-4xl font-bold text-slate dark:text-white mb-2">$5,999<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">150+ guests, custom quote</p>
+                    </div>
+                    
+                    <ul class="checkmark-list mb-8">
+                        <li>Everything in Premium</li>
+                        <li>Dedicated planning team</li>
+                        <li>Custom design & fabrication</li>
+                        <li>Exclusive vendor access</li>
+                        <li>Red-carpet guest experience</li>
+                        <li>Multi-day event support</li>
+                        <li>International coordination</li>
+                        <li>Concierge-level service</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 border-2 border-terracotta text-terracotta rounded-lg font-medium hover:bg-terracotta hover:text-white transition-colors">
+                        Custom Quote
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-dusk dark:text-gray-400">
+                    All packages customizable. <a href="#contact-form" class="text-terracotta hover:underline">Contact us</a> for a personalized quote.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact-form" class="py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                        <span class="text-slate dark:text-white">Start Your Plan</span>
+                        <span class="text-terracotta">and Your Event</span>
+                    </h2>
+                    <p class="text-xl text-dusk dark:text-gray-300">
+                        Tell us about your event vision and we'll create a customized proposal just for you.
+                    </p>
+                </div>
+                
+                <div class="service-card p-8">
+                    <form id="event-planning-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Event Type *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                                    <option value="">Select event type</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="birthday">Birthday Party</option>
+                                    <option value="anniversary">Anniversary</option>
+                                    <option value="holiday">Holiday Party</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Event Date</label>
+                                <input type="date" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Approximate Guest Count</label>
+                                <input type="number" min="1" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Event Vision & Details *</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent" placeholder="Tell us about your event vision, theme, colors, and any special requirements..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Estimated Budget Range</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                                <option value="">Select budget range</option>
+                                <option value="under-5k">Under $5,000</option>
+                                <option value="5k-10k">$5,000 - $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="25k-50k">$25,000 - $50,000</option>
+                                <option value="50k-plus">$50,000+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="newsletter" class="w-4 h-4 text-terracotta border-gray-300 rounded focus:ring-terracotta">
+                            <label for="newsletter" class="ml-2 text-sm text-dusk dark:text-gray-400">
+                                I'd like to receive event planning tips and inspiration
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-magnetic font-medium py-4 rounded-lg text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i> Submit Event Inquiry
+                        </button>
+                        
+                        <p class="text-sm text-center text-dusk dark:text-gray-400">
+                            We'll respond within 24 hours to schedule your complimentary consultation.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as home page) -->
+    <footer class="py-16 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-terracotta rounded flex items-center justify-center">
+                            <i class="fas fa-glass-cheers text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold text-white">Groww</span>
+                            <span class="text-2xl font-display font-bold text-terracotta">Events</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 opacity-80">
+                        Crafting meaningful events through thoughtful design and exceptional execution since 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+               <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-terracotta transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-terracotta transition">About</a></li>
+                        <li><a href="Event.html" class="hover:text-terracotta transition">Events</a></li>
+                        <li><a href="Blog.html" class="hover:text-terracotta transition">Blog</a></li>
+                        <li><a href="Pricing.html" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="hover:text-terracotta transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#process" class="hover:text-terracotta transition">Minimalist Events</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Luxury Weddings</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Corporate Design</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Brand Experiences</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Conference Planning</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Virtual Events</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-terracotta mt-1 mr-3"></i>
+                            <span>123 Event Street, Creative District, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-terracotta mr-3"></i>
+                            <span>hello@Groww Events.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-terracotta mr-3"></i>
+                            <span>Mon - Fri: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm opacity-75">&copy; 2023 Groww Events. All rights reserved. Crafted with <i class="fas fa-heart text-terracotta mx-1"></i> and purpose.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-sm hover:text-terracotta transition">Privacy Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Terms of Service</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Cookie Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission
+            const form = document.getElementById('event-planning-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your event inquiry! We will contact you within 24 hours to schedule your consultation.');
+                form.reset();
+            });
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('.fa-moon');
+            const themeIconSun = themeToggle.querySelector('.fa-sun');
+            
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon.classList.add('hidden');
+                    themeIconSun.classList.remove('hidden');
+                    themeToggle.classList.add('active');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('hidden');
+                    themeIconSun.classList.add('hidden');
+                    themeToggle.classList.remove('active');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+                themeToggle.classList.add('active');
+            }
+            
+            // RTL Toggle
+            const rtlToggle = document.getElementById('rtl-toggle');
+            rtlToggle.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                rtlToggle.textContent = '⇄';
+                rtlToggle.classList.add('active');
+            }
+            
+            // Mobile Menu Toggle with proper transitions
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const body = document.body;
+            
+            if (mobileToggle && mobileMenu) {
+                mobileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpening = mobileMenu.classList.contains('hidden') || !mobileMenu.classList.contains('menu-open');
+                    
+                    if (isOpening) {
+                        // Open menu
+                        mobileMenu.classList.remove('hidden');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('menu-open');
+                        }, 10);
+                        mobileToggle.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                        
+                        // Lock background scrolling
+                        body.classList.add('menu-open');
+                    } else {
+                        // Close menu
+                        mobileMenu.classList.remove('menu-open');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        
+                        // Unlock background scrolling
+                        body.classList.remove('menu-open');
+                        
+                        // Close all dropdowns
+                        document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
+                            content.classList.remove('show');
+                        });
+                        
+                        // Reset dropdown icons
+                        document.querySelectorAll('.mobile-dropdown-btn i').forEach(icon => {
+                            if (document.documentElement.dir === 'rtl') {
+                                icon.style.transform = 'rotate(180deg)';
+                            } else {
+                                icon.style.transform = 'rotate(0)';
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Mobile Dropdown Toggle - FIXED VERSION
+            document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdown = e.target.closest('.mobile-dropdown');
+                    const content = dropdown.querySelector('.mobile-dropdown-content');
+                    const icon = button.querySelector('.fa-chevron-down');
+                    
+                    // Toggle current dropdown
+                    const isOpening = !content.classList.contains('show');
+                    content.classList.toggle('show');
+                    
+                    // Rotate icon
+                    if (isOpening) {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(0deg)';
+                        } else {
+                            icon.style.transform = 'rotate(180deg)';
+                        }
+                        
+                        // Close other dropdowns
+                        document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
+                            if (otherContent !== content) {
+                                otherContent.classList.remove('show');
+                            }
+                        });
+                        
+                        // Reset other icons
+                        document.querySelectorAll('.mobile-dropdown-btn').forEach(otherButton => {
+                            if (otherButton !== button) {
+                                const otherIcon = otherButton.querySelector('.fa-chevron-down');
+                                if (otherIcon && document.documentElement.dir === 'rtl') {
+                                    otherIcon.style.transform = 'rotate(180deg)';
+                                } else if (otherIcon) {
+                                    otherIcon.style.transform = 'rotate(0)';
+                                }
+                            }
+                        });
+                    } else {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0)';
+                        }
+                    }
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#mobile-menu') && !e.target.closest('#mobile-toggle')) {
+                    if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                        mobileMenu.classList.remove('menu-open');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        
+                        // Unlock background scrolling
+                        body.classList.remove('menu-open');
+                        
+                        // Close all dropdowns
+                        document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
+                            content.classList.remove('show');
+                        });
+                        
+                        // Reset dropdown icons
+                        document.querySelectorAll('.mobile-dropdown-btn i').forEach(icon => {
+                            if (document.documentElement.dir === 'rtl') {
+                                icon.style.transform = 'rotate(180deg)';
+                            } else {
+                                icon.style.transform = 'rotate(0)';
+                            }
+                        });
+                    }
+                }
+            });
+            
+            // Close mobile menu when clicking on links
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Only close if it's NOT a dropdown item
+                    if (!e.target.closest('.mobile-dropdown-item')) {
+                        if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                            mobileMenu.classList.remove('menu-open');
+                            setTimeout(() => {
+                                mobileMenu.classList.add('hidden');
+                            }, 300);
+                            if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                            
+                            // Unlock background scrolling
+                            body.classList.remove('menu-open');
+                        }
+                    }
+                });
+            });
+            
+            // Mobile Theme Toggle
+            const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                    // Update desktop toggle
+                    if (document.documentElement.classList.contains('dark')) {
+                        themeIcon.classList.add('hidden');
+                        themeIconSun.classList.remove('hidden');
+                        themeToggle.classList.add('active');
+                    } else {
+                        themeIcon.classList.remove('hidden');
+                        themeIconSun.classList.add('hidden');
+                        themeToggle.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Mobile RTL Toggle
+            const mobileRtlToggle = document.getElementById('rtl-toggle-mobile');
+            if (mobileRtlToggle) {
+                mobileRtlToggle.addEventListener('click', () => {
+                    if (document.documentElement.dir === 'rtl') {
+                        document.documentElement.dir = 'ltr';
+                        document.documentElement.lang = 'en';
+                        rtlToggle.textContent = '⇄';
+                        rtlToggle.classList.remove('active');
+                        mobileRtlToggle.textContent = '⇄';
+                        mobileRtlToggle.classList.remove('active');
+                        localStorage.setItem('dir', 'ltr');
+                    } else {
+                        document.documentElement.dir = 'rtl';
+                        document.documentElement.lang = 'ar';
+                        rtlToggle.textContent = '⇄';
+                        rtlToggle.classList.add('active');
+                        mobileRtlToggle.textContent = '⇄';
+                        mobileRtlToggle.classList.add('active');
+                        localStorage.setItem('dir', 'rtl');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        if (mobileMenu && mobileMenu.classList.contains('menu-open')) {
+                            mobileMenu.classList.remove('menu-open');
+                            setTimeout(() => {
+                                mobileMenu.classList.add('hidden');
+                            }, 300);
+                            if (mobileToggle) mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                            
+                            // Unlock background scrolling
+                            body.classList.remove('menu-open');
+                        }
+                    }
+                });
+            });
+            
+            // Package selection
+            document.querySelectorAll('.price-card button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const packageName = this.closest('.price-card').querySelector('h3').textContent;
+                    alert(`Thank you for selecting ${packageName}! You will be redirected to the checkout page.`);
+                });
+            });
+            
+            // Update RTL button text for mobile if RTL is already set
+            if (localStorage.getItem('dir') === 'rtl') {
+                const mobileRtlBtn = document.getElementById('rtl-toggle-mobile');
+                if (mobileRtlBtn) {
+                    mobileRtlBtn.textContent = '⇄';
+                    mobileRtlBtn.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

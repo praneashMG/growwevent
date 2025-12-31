@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Groww Events</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="The page you're looking for doesn't exist. Return to Groww Events.">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875',
+                        orange: '#F97316'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse': 'pulse 2s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Styles */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        /* Background Pattern */
+        .error-bg {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(224, 122, 95, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(129, 178, 154, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(109, 104, 117, 0.03) 0%, transparent 50%);
+        }
+        
+        .dark .error-bg {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(224, 122, 95, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(129, 178, 154, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(109, 104, 117, 0.05) 0%, transparent 50%);
+        }
+        
+        /* Custom Button */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(224, 122, 95, 0.3);
+        }
+        
+        .dark .btn-primary:hover {
+            box-shadow: 0 10px 25px rgba(224, 122, 95, 0.5);
+        }
+        
+        /* Toggle Buttons */
+        .toggle-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        [dir="rtl"] .toggle-container {
+            right: auto;
+            left: 1rem;
+        }
+        
+        .toggle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #6B7280;
+            transition: all 0.3s ease;
+            border: 1px solid #E5E5E5;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+            border-color: #4B5563;
+        }
+        
+        .toggle-btn:hover {
+            background: #E5E7EB;
+            color: #374151;
+            transform: translateY(-2px);
+        }
+        
+        .dark .toggle-btn:hover {
+            background: #4B5563;
+            color: #E5E7EB;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+            border-color: #E07A5F;
+        }
+        
+        /* 404 Number Styling */
+        .error-number {
+            text-shadow: 
+                0 1px 0 #ccc,
+                0 2px 0 #c9c9c9,
+                0 3px 0 #bbb,
+                0 4px 0 #b9b9b9,
+                0 5px 0 #aaa,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15);
+        }
+        
+        .dark .error-number {
+            text-shadow: 
+                0 1px 0 #444,
+                0 2px 0 #3d3d3d,
+                0 3px 0 #333,
+                0 4px 0 #2d2d2d,
+                0 5px 0 #222,
+                0 6px 1px rgba(0,0,0,.5),
+                0 0 5px rgba(0,0,0,.3),
+                0 1px 3px rgba(0,0,0,.4),
+                0 3px 5px rgba(0,0,0,.3),
+                0 5px 10px rgba(0,0,0,.35),
+                0 10px 10px rgba(0,0,0,.3),
+                0 20px 20px rgba(0,0,0,.25);
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+            z-index: -1;
+        }
+        
+        /* Navigation Cards */
+        .nav-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #E5E5E5;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .dark .nav-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-8px);
+            border-color: #E07A5F;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .nav-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] .text-right {
+            text-align: left;
+        }
+        
+        [dir="rtl"] .text-left {
+            text-align: right;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .toggle-container {
+                top: 0.75rem;
+                right: 0.75rem;
+                gap: 0.4rem;
+            }
+            
+            [dir="rtl"] .toggle-container {
+                right: auto;
+                left: 0.75rem;
+            }
+            
+            .toggle-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+            }
+            
+            .error-number {
+                font-size: 6rem !important;
+            }
+            
+            .orange-404 {
+                font-size: 4rem !important;
+            }
+            
+            .floating-element {
+                display: none; /* Hide floating elements on mobile for better performance */
+            }
+            
+            .help-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .help-section .flex-shrink-0 {
+                margin: 0 auto 1rem auto;
+            }
+            
+            .search-bar {
+                padding: 0.75rem 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .toggle-btn {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .error-number {
+                font-size: 5rem !important;
+            }
+            
+            .orange-404 {
+                font-size: 3rem !important;
+            }
+            
+            .btn-primary {
+                padding: 0.75rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+            
+            .nav-card {
+                padding: 1rem;
+            }
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            border: 2px solid #E5E5E5;
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .dark .search-bar {
+            background: #333;
+            border-color: #4B5563;
+        }
+        
+        .search-bar:focus-within {
+            border-color: #E07A5F;
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+        }
+        
+        .dark .search-bar:focus-within {
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+        }
+
+        /* Orange 404 Styling */
+        .orange-404 {
+            color: #E07A5F;
+            text-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .dark .orange-404 {
+            color: #FB923C;
+            text-shadow: 0 4px 20px rgba(251, 146, 60, 0.4);
+        }
+
+        /* Line below 404 */
+        .underline-404 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .underline-404::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #E07A5F, #FDBA74, #F97316);
+            border-radius: 2px;
+        }
+
+        .dark .underline-404::after {
+            background: linear-gradient(to right, #FB923C, #FDBA74, #FB923C);
+        }
+        
+        @media (max-width: 640px) {
+            .underline-404::after {
+                width: 80px;
+                height: 3px;
+                bottom: -0.5rem;
+            }
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            .max-w-2xl {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.875rem !important;
+            }
+            
+            .text-4xl {
+                font-size: 2rem !important;
+            }
+            
+            .grid-cols-1 {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .md\:grid-cols-3 {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .gap-6 {
+                gap: 1rem !important;
+            }
+            
+            .p-6 {
+                padding: 1rem !important;
+            }
+            
+            .flex-wrap {
+                flex-wrap: wrap !important;
+            }
+            
+            .gap-3 {
+                gap: 0.5rem !important;
+            }
+        }
+        
+        /* Touch-friendly button adjustments */
+        @media (hover: none) and (pointer: coarse) {
+            .nav-card:hover {
+                transform: none;
+            }
+            
+            .btn-primary:hover {
+                transform: none;
+            }
+            
+            .toggle-btn:hover {
+                transform: none;
+            }
+            
+            /* Increase touch target sizes */
+            .nav-card {
+                min-height: 140px;
+            }
+            
+            .btn-primary {
+                min-height: 56px;
+            }
+            
+            .toggle-btn {
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+        
+        /* Landscape mode adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            main {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+            
+            .error-number {
+                font-size: 4rem !important;
+            }
+            
+            .orange-404 {
+                font-size: 2.5rem !important;
+            }
+            
+            .mb-12 {
+                margin-bottom: 1rem !important;
+            }
+            
+            .mb-8 {
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .mt-16 {
+                margin-top: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="error-bg">
+    
+    <!-- Toggle Buttons (Theme & RTL) -->
+    <div class="toggle-container">
+        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun hidden"></i>
+        </button>
+        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+            ⇄
+        </button>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="min-h-screen flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center animate-fade-in">
+                
+                <!-- Floating Background Elements (Hidden on mobile) -->
+                <div class="hidden md:block floating-element w-64 h-64 bg-terracotta top-1/4 left-10 animate-spin-slow"></div>
+                <div class="hidden md:block floating-element w-80 h-80 bg-sage bottom-1/4 right-10 animate-spin-slow" style="animation-direction: reverse;"></div>
+                <div class="hidden md:block floating-element w-48 h-48 bg-dusk top-1/3 right-1/4 animate-float"></div>
+                
+                <!-- 404 Number -->
+                <div class="relative mb-6 md:mb-8">
+                    <h1 class="error-number text-7xl sm:text-8xl md:text-9xl lg:text-[12rem] xl:text-[15rem] font-display font-bold text-slate dark:text-white opacity-10 select-none">
+                        404
+                    </h1>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="underline-404">
+                                <span class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-display font-bold orange-404">404</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Error Message -->
+                <div class="max-w-2xl mx-auto mb-8 md:mb-12 px-2">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-slate dark:text-white mb-3 md:mb-4">
+                        Oops! Page Not Found
+                    </h2>
+                    <p class="text-base sm:text-lg md:text-xl text-dusk dark:text-gray-300 mb-4 md:mb-6">
+                        The page you're looking for seems to have vanished into the digital ether. 
+                        It might have been moved, deleted, or perhaps it never existed.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="max-w-md mx-auto mb-6 md:mb-8">
+                        <div class="search-bar flex items-center">
+                            <i class="fas fa-search text-gray-400 mr-2 md:mr-3"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Search for pages, events, or services..."
+                                class="w-full bg-transparent border-none outline-none text-slate dark:text-white placeholder-gray-400 text-sm md:text-base"
+                                id="search-input"
+                            >
+                            <button class="ml-1 md:ml-2 text-terracotta hover:text-terracotta/80 transition">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Primary Action Button -->
+                    <div class="mb-8 md:mb-12">
+                        <a href="index.html" class="btn-primary inline-flex items-center px-6 py-3 md:px-8 md:py-4 rounded-full font-medium text-base md:text-lg">
+                            <i class="fas fa-home mr-2 md:mr-3"></i>
+                            Return to Homepage
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Navigation Options -->
+                <div class="max-w-4xl mx-auto px-2">
+                    <h3 class="text-xl sm:text-2xl font-display font-bold text-slate dark:text-white mb-4 md:mb-6">
+                        Quick Navigation
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                        <!-- Navigation Card 1 -->
+                        <a href="index.html" class="nav-card group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-terracotta/10 dark:bg-terracotta/20 rounded-xl flex items-center justify-center mb-3 md:mb-4 group-hover:bg-terracotta/20 transition">
+                                <i class="fas fa-home text-terracotta text-lg md:text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-base md:text-lg text-slate dark:text-white mb-1 md:mb-2">Home</h4>
+                            <p class="text-dusk dark:text-gray-300 text-xs md:text-sm">
+                                Return to the main homepage with featured events and services
+                            </p>
+                        </a>
+                        
+                        <!-- Navigation Card 2 -->
+                        <a href="Login.html" class="nav-card group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-sage/10 dark:bg-sage/20 rounded-xl flex items-center justify-center mb-3 md:mb-4 group-hover:bg-sage/20 transition">
+                                <i class="fas fa-sign-in-alt text-sage text-lg md:text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-base md:text-lg text-slate dark:text-white mb-1 md:mb-2">Login</h4>
+                            <p class="text-dusk dark:text-gray-300 text-xs md:text-sm">
+                                Access your Groww Events account to manage events and experiences
+                            </p>
+                        </a>
+                        
+                        <!-- Navigation Card 3 -->
+                        <a href="Signup.html" class="nav-card group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-dusk/10 dark:bg-dusk/20 rounded-xl flex items-center justify-center mb-3 md:mb-4 group-hover:bg-dusk/20 transition">
+                                <i class="fas fa-user-plus text-dusk text-lg md:text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-base md:text-lg text-slate dark:text-white mb-1 md:mb-2">Sign Up</h4>
+                            <p class="text-dusk dark:text-gray-300 text-xs md:text-sm">
+                                Create a new Groww Events account to start planning your events
+                            </p>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Help Section -->
+                <div class="mt-8 md:mt-12 p-4 md:p-6 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-200 dark:border-gray-800 max-w-2xl mx-auto help-section">
+                    <div class="flex flex-col md:flex-row md:items-start md:space-x-4 space-y-4 md:space-y-0">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-terracotta rounded-full flex items-center justify-center flex-shrink-0 mx-auto md:mx-0">
+                            <i class="fas fa-life-ring text-white text-lg md:text-xl"></i>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h4 class="font-bold text-lg text-slate dark:text-white mb-2">Need Help?</h4>
+                            <p class="text-dusk dark:text-gray-300 mb-3 text-sm md:text-base">
+                                Can't find what you're looking for? Our support team is here to help.
+                            </p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3">
+                                <a href="#" class="px-3 py-1.5 md:px-4 md:py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs md:text-sm font-medium text-slate dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                                    <i class="fas fa-envelope mr-1 md:mr-2"></i> Contact
+                                </a>
+                                <a href="#" class="px-3 py-1.5 md:px-4 md:py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs md:text-sm font-medium text-slate dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                                    <i class="fas fa-question-circle mr-1 md:mr-2"></i> FAQ
+                                </a>
+                                <a href="#" class="px-3 py-1.5 md:px-4 md:py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs md:text-sm font-medium text-slate dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                                    <i class="fas fa-book mr-1 md:mr-2"></i> Docs
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fun Message -->
+                <div class="mt-6 md:mt-8 text-center px-2">
+                    <p class="text-dusk dark:text-gray-400 italic text-sm md:text-base">
+                        <i class="fas fa-lightbulb text-terracotta mr-1 md:mr-2"></i>
+                        While you're here, did you know? Groww Events has helped create over 200+ extraordinary events this year!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize theme
+        function initTheme() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('.fa-moon');
+            const themeIconSun = themeToggle.querySelector('.fa-sun');
+            
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+                themeToggle.classList.add('active');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon.classList.add('hidden');
+                    themeIconSun.classList.remove('hidden');
+                    themeToggle.classList.add('active');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('hidden');
+                    themeIconSun.classList.add('hidden');
+                    themeToggle.classList.remove('active');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+        
+        // Initialize RTL
+        function initRTL() {
+            const rtlToggle = document.getElementById('rtl-toggle');
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                rtlToggle.textContent = '⇄';
+                rtlToggle.classList.add('active');
+            }
+            
+            rtlToggle.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+        }
+        
+        // Search functionality
+        function initSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = searchInput.nextElementSibling;
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    // In a real application, this would redirect to search results
+                    // For demo purposes, we'll show an alert
+                    alert(`Searching for: "${query}"\n\nIn a real application, this would show search results.`);
+                    searchInput.value = '';
+                }
+            }
+        }
+        
+        // Floating animation for navigation cards
+        function initFloatingCards() {
+            const cards = document.querySelectorAll('.nav-card');
+            cards.forEach((card, index) => {
+                // Add slight delay for each card
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('animate-fade-in');
+            });
+        }
+        
+        // Initialize everything when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            initRTL();
+            initSearch();
+            initFloatingCards();
+            
+            // Add some interactive elements
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Add click animation
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Handle mobile viewport height
+            function setViewportHeight() {
+                let vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            
+            setViewportHeight();
+            window.addEventListener('resize', setViewportHeight);
+            window.addEventListener('orientationchange', setViewportHeight);
+        });
+        
+        // Easter egg - console message
+        console.log('%c🔍 404 Explorer Found!', 'color: #E07A5F; font-size: 18px; font-weight: bold;');
+        console.log('%cYou\'ve discovered the secret 404 page!', 'color: #81B29A;');
+        console.log('%cWhile you\'re here, why not check out our amazing events?', 'color: #3D405B;');
+    </script>
+</body>
+</html>

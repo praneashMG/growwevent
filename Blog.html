@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groww Events Blog | Creative Event Insights</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+
+    <meta name="description" content="Explore our blog for event planning tips, creative ideas, and industry insights from Groww Events experts.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="event planning blog, creative events, wedding tips, corporate event ideas, event marketing">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'slide-down': 'slideDown 0.3s ease-out',
+                        'modal-enter': 'modalEnter 0.3s ease-out',
+                        'modal-content': 'modalContentEnter 0.3s ease-out',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        tilt: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        modalEnter: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        modalContentEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px) scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reuse all the custom styles from the homepage */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .event-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .event-card:hover::before {
+            opacity: 1;
+        }
+        
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.08) 0%, transparent 55%);
+        }
+        
+        .dark .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.12) 0%, transparent 55%);
+        }
+        
+        .btn-magnetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-magnetic:hover {
+            background: #D1664A;
+            transform: scale(1.05);
+        }
+        
+        .btn-magnetic::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn-magnetic:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dropdown-menu {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        [dir="rtl"] .dropdown-menu {
+            left: auto;
+            right: 0;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #4B5563;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .dark .dropdown-item {
+            color: #D1D5DB;
+        }
+        
+        .dropdown-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+            padding-left: 1.75rem;
+        }
+        
+        [dir="rtl"] .dropdown-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 1.75rem;
+        }
+        
+        .dark .dropdown-item:hover {
+            background: #374151;
+        }
+        
+        .dropdown-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        [dir="rtl"] .dropdown-item i {
+            margin-right: 0;
+            margin-left: 0.75rem;
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        
+        [dir="rtl"] .nav-item::after {
+            left: auto;
+            right: 0;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #F9F7F3 0%, #F4F1DE 100%);
+        }
+        
+        .dark .hero-gradient {
+            background: linear-gradient(135deg, #1A1A1A 0%, #262626 100%);
+        }
+        
+        .stat-item {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .stat-item::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #E07A5F;
+            font-size: 0.75rem;
+        }
+        
+        [dir="rtl"] .stat-item::before {
+            left: auto;
+            right: 0;
+        }
+        
+        [dir="rtl"] .stat-item {
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #374151;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #E07A5F, #81B29A);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icon i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(224, 122, 95, 0.3);
+        }
+        
+        .social-icon.facebook:hover {
+            box-shadow: 0 10px 20px rgba(59, 89, 152, 0.3);
+        }
+        
+        .social-icon.twitter:hover {
+            box-shadow: 0 10px 20px rgba(29, 161, 242, 0.3);
+        }
+        
+        .social-icon.instagram:hover {
+            box-shadow: 0 10px 20px rgba(225, 48, 108, 0.3);
+        }
+        
+        .social-icon.linkedin:hover {
+            box-shadow: 0 10px 20px rgba(0, 119, 181, 0.3);
+        }
+        
+        .social-icon.youtube:hover {
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        [dir="rtl"] .flip-rtl {
+            transform: scaleX(-1);
+        }
+        
+      /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+         /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E07A5F, transparent);
+            margin: 4rem 0;
+        }
+        
+        .dark .section-divider {
+            background: linear-gradient(90deg, transparent, #81B29A, transparent);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            border-left: 4px solid #E07A5F;
+        }
+        
+        [dir="rtl"] .testimonial-card {
+            border-left: none;
+            border-right: 4px solid #E07A5F;
+        }
+        
+        .dark .testimonial-card {
+            background: #262626;
+            border-left-color: #81B29A;
+        }
+        
+        [dir="rtl"] .dark .testimonial-card {
+            border-right-color: #81B29A;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            font-size: 4rem;
+            font-family: serif;
+            color: #E07A5F;
+            opacity: 0.2;
+        }
+        
+        [dir="rtl"] .testimonial-card::before {
+            left: auto;
+            right: 1rem;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            animation-delay: 4s;
+        }
+        
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-dropdown-content.show {
+            max-height: 300px;
+        }
+        
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .auth-btn.login:hover {
+            border-color: #E07A5F;
+            color: #E07A5F;
+        }
+        
+        .auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .auth-btn.signup:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        
+        .toggle-compact {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+        }
+        
+        .toggle-btn:hover {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        
+        .dark .toggle-btn:hover {
+            background: #4B5563;
+            color: #E5E7EB;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content {
+            padding-right: 2rem;
+            padding-left: 0;
+        }
+        
+        [dir="rtl"] .dropdown > button i {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+        
+        [dir="rtl"] .mobile-dropdown-btn i {
+            transform: rotate(180deg);
+        }
+        
+        [dir="rtl"] .mobile-dropdown-content.show ~ .mobile-dropdown-btn i {
+            transform: rotate(0deg);
+        }
+        
+        .nav-spacing {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .auth-buttons-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .desktop-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        #eventModal {
+            z-index: 9999;
+        }
+        
+        .modal-content-scroll {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .event-card .flex.items-center {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .event-card .flex.items-center.text-terracotta:hover {
+            color: #D1664A !important;
+        }
+        
+        .event-card .flex.items-center.text-sage:hover {
+            color: #6D9B7E !important;
+        }
+        
+    
+        
+        #mobile-menu {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .dark #mobile-menu {
+            background: #1A1A1A;
+            border-color: #404040;
+        }
+        
+        #mobile-menu:not(.hidden) {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+        
+        .dark .mobile-menu-item {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+        
+        .mobile-menu-item:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+            padding-left: 2rem;
+        }
+        
+        .dark .mobile-menu-item:hover {
+            background-color: #374151;
+        }
+        
+        [dir="rtl"] .mobile-menu-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 2rem;
+        }
+        
+        .mobile-auth-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin: 0.25rem;
+            border: 1px solid transparent;
+        }
+        
+        .mobile-auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .mobile-auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .mobile-auth-btn.login:hover {
+            background-color: #E07A5F;
+            color: white;
+            border-color: #E07A5F;
+        }
+        
+        .mobile-auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .mobile-auth-btn.signup:hover {
+            background: #D1664A;
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.95rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F9FAFB;
+        }
+        
+        .dark .mobile-dropdown-item {
+            color: #9CA3AF;
+            border-bottom-color: #374151;
+        }
+        
+        .mobile-dropdown-item:hover {
+            color: #E07A5F;
+            background-color: #F9FAFB;
+            padding-left: 3rem;
+        }
+        
+        .dark .mobile-dropdown-item:hover {
+            background-color: #374151;
+        }
+        
+        [dir="rtl"] .mobile-dropdown-item:hover {
+            padding-left: 2.5rem;
+            padding-right: 3rem;
+        }
+        
+        /* Blog Specific Styles */
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+            height: 100%;
+        }
+        
+        .dark .blog-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blog-card-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .blog-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tag-wedding {
+            background-color: rgba(224, 122, 95, 0.1);
+            color: #E07A5F;
+        }
+        
+        .tag-corporate {
+            background-color: rgba(67, 84, 238, 0.1);
+            color: #8d90ac;
+        }
+        
+        .tag-marketing {
+            background-color: rgba(129, 178, 154, 0.1);
+            color: #81B29A;
+        }
+        
+        .tag-tips {
+            background-color: rgba(109, 104, 117, 0.1);
+            color: #6D6875;
+        }
+        
+        .tag-trends {
+            background-color: rgba(244, 241, 222, 0.2);
+            color: #e4d157;
+        }
+        
+        .dark .tag-trends {
+            background-color: rgba(230, 213, 104, 0.1);
+        }
+        
+        .read-time {
+            display: flex;
+            align-items: center;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+        
+        .dark .read-time {
+            color: #9CA3AF;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .blog-content img {
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .blog-content h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .blockquote-custom {
+            border-left: 4px solid #E07A5F;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+        
+        .dark .blockquote-custom {
+            border-left-color: #81B29A;
+        }
+        
+        [dir="rtl"] .blockquote-custom {
+            border-left: none;
+            border-right: 4px solid #E07A5F;
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+        
+        [dir="rtl"] .dark .blockquote-custom {
+            border-right-color: #81B29A;
+        }
+        
+        .pagination-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #F3F4F6;
+            color: #4B5563;
+            transition: all 0.3s ease;
+        }
+        
+        .dark .pagination-btn {
+            background: #374151;
+            color: #D1D5DB;
+        }
+        
+        .pagination-btn:hover {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .pagination-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #E5E5E5;
+            margin-bottom: 2rem;
+        }
+        
+        .dark .sidebar-widget {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #E5E5E5;
+            background: #F9FAFB;
+            transition: all 0.3s ease;
+            color: #4B5563;
+        }
+        
+        .dark .search-input {
+            background: #374151;
+            border-color: #4B5563;
+            color: #E5E7EB;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #E07A5F;
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+        }
+        
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #F3F4F6;
+            color: #4B5563;
+            transition: all 0.2s ease;
+        }
+        
+        .dark .category-item {
+            border-bottom-color: #374151;
+            color: #D1D5DB;
+        }
+        
+        .category-item:hover {
+            color: #E07A5F;
+        }
+        
+        .recent-post-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+        
+        .dark .recent-post-item {
+            border-bottom-color: #374151;
+        }
+        
+        .recent-post-item:hover {
+            transform: translateX(5px);
+        }
+        
+        [dir="rtl"] .recent-post-item:hover {
+            transform: translateX(-5px);
+        }
+        
+        .recent-post-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+        
+        [dir="rtl"] .recent-post-image {
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+        
+        /* Search Results Styles */
+        .search-results-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        
+        
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .dark .search-result-item {
+            border-bottom-color: #374151;
+        }
+        
+        .search-result-item:hover {
+            background: #F9FAFB;
+        }
+        
+        .dark .search-result-item:hover {
+            background: #374151;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        [dir="rtl"] .search-result-image {
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+        
+        .search-result-content {
+            flex: 1;
+        }
+        
+        .search-result-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #374151;
+        }
+        
+        .dark .search-result-title {
+            color: #E5E7EB;
+        }
+        
+        .search-result-excerpt {
+            font-size: 0.875rem;
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .dark .search-result-excerpt {
+            color: #9CA3AF;
+        }
+        
+        .search-result-meta {
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #9CA3AF;
+        }
+        
+        .search-result-meta span {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+        }
+        
+        [dir="rtl"] .search-result-meta span {
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+        
+        .search-result-meta i {
+            margin-right: 0.25rem;
+        }
+        
+        [dir="rtl"] .search-result-meta i {
+            margin-right: 0;
+            margin-left: 0.25rem;
+        }
+        
+        .no-results {
+            padding: 2rem;
+            text-align: center;
+            color: #6B7280;
+        }
+        
+        .dark .no-results {
+            color: #9CA3AF;
+        }
+        
+        .search-result-category {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+        
+        /* Search Highlight */
+        .highlight {
+            background-color: rgba(224, 122, 95, 0.2);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        
+        .dark .highlight {
+            background-color: rgba(224, 122, 95, 0.4);
+            color: #FDE8E3;
+        }
+        
+        /* Mobile Search Results */
+        @media (max-width: 768px) {
+            .search-results-dropdown {
+                position: fixed;
+                top: 80px;
+                left: 16px;
+                right: 16px;
+                max-height: 60vh;
+                z-index: 1000;
+            }
+            
+            .search-results-container {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        /* Clear Search Button */
+        .clear-search {
+            position: absolute;
+            right: 90px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: none;
+        }
+        
+        .clear-search:hover {
+            color: #E07A5F;
+        }
+        
+        .dark .clear-search {
+            color: #6B7280;
+        }
+        
+        .search-input:not(:placeholder-shown) + .clear-search {
+            display: block;
+        }
+        
+        [dir="rtl"] .clear-search {
+            right: auto;
+            left: 90px;
+        }
+        
+        /* Loading Spinner */
+        .search-loading {
+            display: none;
+            position: absolute;
+            right: 90px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .search-loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #E5E7EB;
+            border-top: 2px solid #E07A5F;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .dark .spinner {
+            border: 2px solid #4B5563;
+            border-top: 2px solid #E07A5F;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        [dir="rtl"] .search-loading {
+            right: auto;
+            left: 90px;
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Navigation (Same as Homepage) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+<i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-display font-bold tracking-tight text-slate dark:text-white">Groww</span>
+                        <span class="text-2xl font-display font-bold tracking-tight text-terracotta">Events</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden xl:flex items-center">
+                    <div class="desktop-nav-container">
+                        <!-- Navigation Items -->
+                        <div class="nav-spacing">
+                            <!-- Home Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Home <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="index.html" class="dropdown-item">
+                                        <i class="fas fa-home"></i>
+                                        Home 1
+                                    </a>
+                                    <a href="Home 2.html" class="dropdown-item">
+                                        <i class="fas fa-home"></i>
+                                        Home 2
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- About -->
+                            <a href="About.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                About
+                            </a>
+                            
+                            <!-- Services -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Services <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Event.html" class="dropdown-item">
+                                        <i class="fas fa-star"></i>
+                                        Event Planning
+                                    </a>
+                                    <a href="Bday.html" class="dropdown-item">
+                                        <i class="fas fa-cake"></i>
+                                         Birthday Party
+                                    </a>
+                                    <a href="wedding.html" class="dropdown-item">
+                                        <i class="fas fa-heart"></i>
+                                        Wedding Services
+                                    </a>
+                                    <a href="Corporate.html" class="dropdown-item">
+                                        <i class="fas fa-building"></i>
+                                        Corporate Events
+                                    </a>
+                                    <a href="Marketing.html" class="dropdown-item">
+                                        <i class="fas fa-bullhorn"></i>
+                                        Marketing Events
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Blog (Active) -->
+                            <a href="Blog.html" class="nav-item font-medium text-terracotta transition relative">
+                                Blog
+                                <span class="absolute bottom-0 left-0 w-full h-2px bg-terracotta"></span>
+                            </a>
+                            
+                            <!-- Pricing -->
+                            <a href="Pricing.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Pricing
+                            </a>
+                            
+                            <!-- Contact Us -->
+                            <a href="Contact.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Contact
+                            </a>
+                            
+                            <!-- Dashboard Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Dashboard <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Admin.html" class="dropdown-item">
+                                        <i class="fas fa-user-shield"></i>
+                                        Admin
+                                    </a>
+                                    <a href="Client.html" class="dropdown-item">
+                                        <i class="fas fa-user"></i>
+                                        Client
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Auth Buttons -->
+                        <div class="flex items-center gap-3 ml-8">
+                            <a href="Login.html" class="auth-btn login">
+                                Login
+                            </a>
+                            <a href="Signup.html" class="auth-btn signup">
+                                Sign Up
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Compact Theme & Language Toggle -->
+                    <div class="flex gap-2 ml-4">
+                        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-toggle" class="xl:hidden text-slate dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="xl:hidden hidden">
+                <!-- Home -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="index.html" class="mobile-dropdown-item">Home 1</a>
+                        <a href="Home 2.html" class="mobile-dropdown-item">Home 2</a>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <a href="About.html" class="mobile-menu-item">About</a>
+                
+                <!-- Services -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Services</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Event.html" class="mobile-dropdown-item">Event Planning</a>
+                        <a href="Bday.html" class="mobile-dropdown-item">Birthday Party</a>
+                        <a href="wedding.html" class="mobile-dropdown-item">Wedding Services</a>
+                        <a href="Corporate.html" class="mobile-dropdown-item">Corporate Events</a>
+                        <a href="Marketing.html" class="mobile-dropdown-item">Marketing Events</a>
+                    </div>
+                </div>
+                
+                <!-- Blog (Active) -->
+                <a href="Blog.html" class="mobile-menu-item bg-terracotta/10 text-terracotta font-semibold">
+                    Blog
+                </a>
+                
+                <!-- Pricing -->
+                <a href="Pricing.html" class="mobile-menu-item">Pricing</a>
+                
+                <!-- Contact Us -->
+                <a href="Contact.html" class="mobile-menu-item">Contact</a>
+                
+                <!-- Dashboard -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn flex items-center justify-between w-full mobile-menu-item">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Admin.html" class="mobile-dropdown-item">Admin</a>
+                        <a href="Client.html" class="mobile-dropdown-item">Client</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 p-6">
+                    <a href="Login.html" class="mobile-auth-btn login flex-1 text-center">
+                        Login
+                    </a>
+                    <a href="Signup.html" class="mobile-auth-btn signup flex-1 text-center">
+                        Sign Up
+                    </a>
+                </div>
+                
+                <!-- Mobile Toggle Buttons -->
+                <div class="flex justify-center gap-3 p-6 border-t border-gray-200 dark:border-gray-800">
+                    <button id="theme-toggle-mobile" class="toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="rtl-toggle-mobile" class="toggle-btn">
+                        ⇄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero Section -->
+    <section class="hero-gradient pt-32 pb-16 relative overflow-hidden">
+        <!-- Floating Elements -->
+        <div class="floating-element absolute top-20 left-10 w-24 h-24 bg-terracotta/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-sage/10 rounded-full blur-xl"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto animate-slide-in">
+                <div class="inline-flex items-center px-4 py-2 bg-terracotta/10 dark:bg-terracotta/20 rounded-full mb-6">
+                    <span class="text-terracotta font-medium">Event Planning Insights & Ideas</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-display font-bold mb-6 leading-tight">
+                    <span class="block text-slate dark:text-white">Groww Events</span>
+                    <span class="text-terracotta">Articles</span>
+                </h1>
+                
+                <p class="text-xl text-dusk dark:text-gray-300 mb-8">
+                    Discover expert tips, creative ideas, and industry insights to inspire your next unforgettable event.
+                </p>
+                
+               
+                        
+                    
+                    <!-- Search Results Dropdown -->
+                    <div class="search-results-dropdown" id="searchResults">
+                        <!-- Results will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Main Blog Content -->
+                <div class="lg:w-2/3" id="blogPostsContainer">
+                    <!-- Featured Post -->
+                   <div class="event-card mb-12 overflow-hidden">
+    <div class="relative h-64 md:h-80 overflow-hidden">
+        <img 
+            src="assest/blo.jpg" 
+            alt="Event planning team brainstorming"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+        >
+        <div class="absolute top-4 left-4">
+            <span class="blog-tag tag-trends">Trending</span>
+            <span class="blog-tag tag-corporate">Corporate</span>
+        </div>
+    </div>
+    <div class="p-8">
+        <div class="flex items-center mb-4">
+            <div class="flex items-center text-sm text-dusk dark:text-gray-400">
+                <i class="far fa-calendar mr-2"></i>
+                <span>March 15, 2023</span>
+                <span class="mx-3">•</span>
+                <i class="far fa-clock mr-2"></i>
+                <span>8 min read</span>
+            </div>
+        </div>
+        
+        <h2 class="text-3xl font-bold mb-4 text-slate dark:text-white hover:text-terracotta transition">
+            <a href="#post-detail">The Future of Hybrid Events: Bridging Physical and Digital Experiences</a>
+        </h2>
+        
+        <p class="text-dusk dark:text-gray-400 mb-6">
+            As the event industry evolves, hybrid experiences are becoming the new standard. Discover how to create seamless events that engage both in-person and virtual audiences effectively.
+        </p>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center mr-3">
+                    <i class="fas fa-user-tie text-sm text-gray-600 dark:text-gray-400"></i>
+                </div>
+                <div>
+                    <h4 class="font-medium">Sarah </h4>
+                    <p class="text-sm text-dusk dark:text-gray-400">Lead Event Strategist</p>
+                </div>
+            </div>
+            <a href="View.html" class="text-terracotta font-medium hover:text-terracotta/80 transition flex items-center">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</div>
+                    <!-- Blog Posts Grid -->
+                    <h3 class="text-2xl font-bold mb-8 text-slate dark:text-white">Latest Articles</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="blogGrid">
+                        <!-- Post 1 -->
+                        <div class="blog-card" data-categories="wedding" data-title="Personalizing Your Wedding: 10 Unique Touches That Tell Your Story" data-author="Emma Wilson">
+                            <div class="relative h-48 overflow-hidden">
+                                <img 
+                                    src="assest/blo1.jpg" 
+                                    alt="Wedding decoration details"
+                                    class="blog-card-image"
+                                >
+                                
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-dusk dark:text-gray-400 mb-3">
+                                    <span>Feb 28, 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <span class="read-time"><i class="far fa-clock mr-1"></i> 5 min</span>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-3 text-slate dark:text-white hover:text-terracotta transition">
+                                    <a href="View.html">Personalizing Your Wedding: 10 Unique Touches That Tell Your Story</a>
+                                </h4>
+                                
+                                <p class="text-dusk dark:text-gray-400 mb-4">
+                                    From custom vows to meaningful decor, learn how to infuse your personality into every aspect of your special day.
+                                </p>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center mr-2">
+                                            <i class="fas fa-user text-xs text-gray-600 dark:text-gray-400"></i>
+                                        </div>
+                                        <span class="text-sm">Emma Wilson</span>
+                                    </div>
+                                    <a href="View.html" class="text-terracotta text-sm font-medium">
+                                        Read
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 2 -->
+                        <div class="blog-card" data-categories="corporate tips" data-title="Maximizing ROI: How to Measure Success in Corporate Events" data-author="Michael Chen">
+                            <div class="relative h-48 overflow-hidden">
+                                <img 
+                                    src="assest/blo2.jpg" 
+                                    alt="Corporate team meeting"
+                                    class="blog-card-image"
+                                >
+                                
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-dusk dark:text-gray-400 mb-3">
+                                    <span>Feb 15, 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <span class="read-time"><i class="far fa-clock mr-1"></i> 7 min</span>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-3 text-slate dark:text-white hover:text-terracotta transition">
+                                    <a href="View.html">Maximizing ROI: How to Measure Success in Corporate Events</a>
+                                </h4>
+                                
+                                <p class="text-dusk dark:text-gray-400 mb-4">
+                                    Learn the key metrics and strategies to evaluate and improve the return on investment for your corporate events.
+                                </p>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center mr-2">
+                                            <i class="fas fa-user-tie text-xs text-gray-600 dark:text-gray-400"></i>
+                                        </div>
+                                        <span class="text-sm">Michael Chen</span>
+                                    </div>
+                                    <a href="View.html" class="text-terracotta text-sm font-medium">
+                                        Read
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 3 -->
+                        <div class="blog-card" data-categories="marketing trends" data-title="Creating Immersive Brand Experiences: A Guide to Sensory Event Design" data-author="Alex Rivera">
+                            <div class="relative h-48 overflow-hidden">
+                                <img 
+                                    src="assest/blo3.jpg" 
+                                    alt="Event lighting setup"
+                                    class="blog-card-image"
+                                >
+                                
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-dusk dark:text-gray-400 mb-3">
+                                    <span>Jan 30, 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <span class="read-time"><i class="far fa-clock mr-1"></i> 6 min</span>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-3 text-slate dark:text-white hover:text-terracotta transition">
+                                    <a href="View.html">Creating Immersive Brand Experiences: A Guide to Sensory Event Design</a>
+                                </h4>
+                                
+                                <p class="text-dusk dark:text-gray-400 mb-4">
+                                    Discover how to engage all five senses to create memorable brand experiences that leave lasting impressions.
+                                </p>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center mr-2">
+                                            <i class="fas fa-palette text-xs text-gray-600 dark:text-gray-400"></i>
+                                        </div>
+                                        <span class="text-sm">Alex Rivera</span>
+                                    </div>
+                                    <a href="View.html" class="text-terracotta text-sm font-medium">
+                                        Read
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 4 -->
+                        <div class="blog-card" data-categories="trends tips sustainability" data-title="Sustainable Event Planning: Reducing Environmental Impact Without Sacrificing Experience" data-author="Jordan Lee">
+                            <div class="relative h-48 overflow-hidden">
+                                <img 
+                                    src="assest/blo4.jpg" 
+                                    alt="Sustainable event materials"
+                                    class="blog-card-image"
+                                >
+                                
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-dusk dark:text-gray-400 mb-3">
+                                    <span>Jan 18, 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <span class="read-time"><i class="far fa-clock mr-1"></i> 9 min</span>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-3 text-slate dark:text-white hover:text-terracotta transition">
+                                    <a href="View.html">Sustainable Event Planning: Reducing Environmental Impact Without Sacrificing Experience</a>
+                                </h4>
+                                
+                                <p class="text-dusk dark:text-gray-400 mb-4">
+                                    Practical strategies for creating eco-friendly events that are both memorable and environmentally responsible.
+                                </p>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center mr-2">
+                                            <i class="fas fa-leaf text-xs text-gray-600 dark:text-gray-400"></i>
+                                        </div>
+                                        <span class="text-sm">Jordan Lee</span>
+                                    </div>
+                                    <a href="View.html" class="text-terracotta text-sm font-medium">
+                                        Read
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <div class="flex items-center space-x-2">
+                            <a href="#" class="pagination-btn">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                            <a href="#" class="pagination-btn active">1</a>
+                            <a href="#" class="pagination-btn">2</a>
+                            <a href="#" class="pagination-btn">3</a>
+                            <a href="#" class="pagination-btn">4</a>
+                            <span class="px-3 text-gray-500">...</span>
+                            <a href="#" class="pagination-btn">10</a>
+                            <a href="#" class="pagination-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="lg:w-1/3">
+                    <!-- Categories Widget -->
+                    <div class="sidebar-widget">
+                        <h3 class="text-xl font-bold mb-6 text-slate dark:text-white">Categories</h3>
+                        <div class="space-y-1">
+                            <a href="#" class="category-item" data-category="wedding">
+                                <span>Wedding Planning</span>
+                                <span class="bg-terracotta/10 text-terracotta px-2 py-1 rounded text-xs">12</span>
+                            </a>
+                            <a href="#" class="category-item" data-category="corporate">
+                                <span>Corporate Events</span>
+                                <span class="bg-slate/10 text-slate dark:bg-slate/20 dark:text-slate-300 px-2 py-1 rounded text-xs">18</span>
+                            </a>
+                            <a href="#" class="category-item" data-category="marketing">
+                                <span>Marketing Events</span>
+                                <span class="bg-sage/10 text-sage px-2 py-1 rounded text-xs">9</span>
+                            </a>
+                            <a href="#" class="category-item" data-category="design">
+                                <span>Event Design</span>
+                                <span class="bg-dusk/10 text-dusk px-2 py-1 rounded text-xs">15</span>
+                            </a>
+                            <a href="#" class="category-item" data-category="tips">
+                                <span>Planning Tips</span>
+                                <span class="bg-terracotta/10 text-terracotta px-2 py-1 rounded text-xs">22</span>
+                            </a>
+                            <a href="#" class="category-item" data-category="trends">
+                                <span>Industry Trends</span>
+                                <span class="bg-sage/10 text-sage px-2 py-1 rounded text-xs">7</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Posts Widget -->
+                    <div class="sidebar-widget">
+                        <h3 class="text-xl font-bold mb-6 text-slate dark:text-white">Recent Posts</h3>
+                        <div class="space-y-4">
+                            <a href="#" class="recent-post-item">
+                                <img 
+                                    src="assest/rec.jpg" 
+                                    alt="Sustainable events"
+                                    class="recent-post-image"
+                                >
+                                <div>
+                                    <h4 class="font-medium mb-1 hover:text-terracotta transition">Sustainable Event Planning Guide</h4>
+                                    <p class="text-sm text-dusk dark:text-gray-400">Jan 18, 2023</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="recent-post-item">
+                                <img 
+                                    src="assest/rec1.jpg" 
+                                    alt="Wedding planning"
+                                    class="recent-post-image"
+                                >
+                                <div>
+                                    <h4 class="font-medium mb-1 hover:text-terracotta transition">Personalizing Your Wedding</h4>
+                                    <p class="text-sm text-dusk dark:text-gray-400">Feb 28, 2023</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="recent-post-item">
+                                <img 
+                                    src="assest/rec2.jpg" 
+                                    alt="Corporate events"
+                                    class="recent-post-image"
+                                >
+                                <div>
+                                    <h4 class="font-medium mb-1 hover:text-terracotta transition">Maximizing Event ROI</h4>
+                                    <p class="text-sm text-dusk dark:text-gray-400">Feb 15, 2023</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="recent-post-item">
+                                <img 
+                                    src="assest/rec3.jpg" 
+                                    alt="Event design"
+                                    class="recent-post-image"
+                                >
+                                <div>
+                                    <h4 class="font-medium mb-1 hover:text-terracotta transition">Immersive Brand Experiences</h4>
+                                    <p class="text-sm text-dusk dark:text-gray-400">Jan 30, 2023</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget bg-terracotta/10 border-terracotta/20">
+                        <div class="text-center">
+                            <i class="fas fa-envelope-open-text text-3xl text-terracotta mb-4"></i>
+                            <h3 class="text-xl font-bold mb-3 text-slate dark:text-white">Subscribe to Our Newsletter</h3>
+                            <p class="text-dusk dark:text-gray-400 mb-6">
+                                Get the latest event planning tips and trends delivered to your inbox.
+                            </p>
+                            <div class="space-y-3">
+                                <input type="email" placeholder="Your email address" class="search-input">
+                                <button class="btn-magnetic w-full py-3 rounded-lg font-medium">
+                                    Subscribe Now
+                                </button>
+                            </div>
+                            <p class="text-xs text-dusk dark:text-gray-400 mt-4">
+                                We respect your privacy. Unsubscribe at any time.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Popular Tags -->
+                    <div class="sidebar-widget">
+                        <h3 class="text-xl font-bold mb-6 text-slate dark:text-white">Popular Tags</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#" class="blog-tag tag-wedding" data-tag="wedding">Wedding</a>
+                            <a href="#" class="blog-tag tag-corporate" data-tag="corporate">Corporate</a>
+                            <a href="#" class="blog-tag tag-marketing" data-tag="marketing">Marketing</a>
+                            <a href="#" class="blog-tag tag-tips" data-tag="tips">Tips</a>
+                            <a href="#" class="blog-tag tag-trends" data-tag="trends">Trends</a>
+                            <a href="#" class="blog-tag tag-wedding" data-tag="design">Design</a>
+                            <a href="#" class="blog-tag tag-corporate" data-tag="planning">Planning</a>
+                            <a href="#" class="blog-tag tag-marketing" data-tag="sustainability">Sustainability</a>
+                            <a href="#" class="blog-tag tag-tips" data-tag="technology">Technology</a>
+                            <a href="#" class="blog-tag tag-trends" data-tag="virtual">Virtual Events</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Homepage) -->
+    <footer class="py-16 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-terracotta rounded flex items-center justify-center">
+                            <i class="fas fa-glass-cheers text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold text-white">Groww</span>
+                            <span class="text-2xl font-display font-bold text-terracotta">Events</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 opacity-80">
+                        Crafting meaningful events through thoughtful design and exceptional execution since 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-terracotta transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-terracotta transition">About</a></li>
+                        <li><a href="Event.html" class="hover:text-terracotta transition">Events</a></li>
+                        <li><a href="Blog.html" class="hover:text-terracotta transition">Blog</a></li>
+                        <li><a href="Pricing.html" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="hover:text-terracotta transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#process" class="hover:text-terracotta transition">Minimalist Events</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Luxury Weddings</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Corporate Design</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Brand Experiences</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Conference Planning</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Virtual Events</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-terracotta mt-1 mr-3"></i>
+                            <span>123 Event Street, Creative District, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-terracotta mr-3"></i>
+                            <span>hello@Groww Events.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-terracotta mr-3"></i>
+                            <span>Mon - Fri: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                   
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm opacity-75">&copy; 2023 Groww Events. All rights reserved. Crafted with <i class="fas fa-heart text-terracotta mx-1"></i> and purpose.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-sm hover:text-terracotta transition">Privacy Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Terms of Service</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Cookie Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Blog Data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "The Future of Hybrid Events: Bridging Physical and Digital Experiences",
+                excerpt: "As the event industry evolves, hybrid experiences are becoming the new standard. Discover how to create seamless events that engage both in-person and virtual audiences effectively.",
+                category: ["trends", "corporate"],
+                author: "Sarah Johnson",
+                date: "March 15, 2023",
+                readTime: "8 min",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Personalizing Your Wedding: 10 Unique Touches That Tell Your Story",
+                excerpt: "From custom vows to meaningful decor, learn how to infuse your personality into every aspect of your special day.",
+                category: ["wedding", "tips"],
+                author: "Emma Wilson",
+                date: "Feb 28, 2023",
+                readTime: "5 min",
+                image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80"
+            },
+            {
+                id: 3,
+                title: "Maximizing ROI: How to Measure Success in Corporate Events",
+                excerpt: "Learn the key metrics and strategies to evaluate and improve the return on investment for your corporate events.",
+                category: ["corporate", "tips"],
+                author: "Michael Chen",
+                date: "Feb 15, 2023",
+                readTime: "7 min",
+                image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+            },
+            {
+                id: 4,
+                title: "Creating Immersive Brand Experiences: A Guide to Sensory Event Design",
+                excerpt: "Discover how to engage all five senses to create memorable brand experiences that leave lasting impressions.",
+                category: ["marketing", "trends"],
+                author: "Alex Rivera",
+                date: "Jan 30, 2023",
+                readTime: "6 min",
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1664&q=80"
+            },
+            {
+                id: 5,
+                title: "Sustainable Event Planning: Reducing Environmental Impact Without Sacrificing Experience",
+                excerpt: "Practical strategies for creating eco-friendly events that are both memorable and environmentally responsible.",
+                category: ["trends", "tips", "sustainability"],
+                author: "Jordan Lee",
+                date: "Jan 18, 2023",
+                readTime: "9 min",
+                image: "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80"
+            },
+            {
+                id: 6,
+                title: "Virtual Event Engagement: Strategies to Keep Online Audiences Connected",
+                excerpt: "Learn proven techniques to maintain high engagement levels during virtual events and conferences.",
+                category: ["trends", "technology", "virtual"],
+                author: "David Park",
+                date: "Dec 10, 2022",
+                readTime: "6 min",
+                image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+            },
+            {
+                id: 7,
+                title: "Event Technology Stack: Essential Tools for Modern Planners",
+                excerpt: "A comprehensive guide to the must-have technology tools for successful event planning and execution.",
+                category: ["technology", "tips"],
+                author: "Lisa Wong",
+                date: "Nov 22, 2022",
+                readTime: "10 min",
+                image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+            },
+            {
+                id: 8,
+                title: "Budget-Friendly Event Design: Luxury Looks Without the High Cost",
+                excerpt: "Creative ideas for achieving high-end event aesthetics while staying within a reasonable budget.",
+                category: ["design", "tips"],
+                author: "Maria Garcia",
+                date: "Oct 15, 2022",
+                readTime: "7 min",
+                image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1742&q=80"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('.fa-moon');
+            const themeIconSun = themeToggle.querySelector('.fa-sun');
+            
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon.classList.add('hidden');
+                    themeIconSun.classList.remove('hidden');
+                    themeToggle.classList.add('active');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('hidden');
+                    themeIconSun.classList.add('hidden');
+                    themeToggle.classList.remove('active');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+                themeToggle.classList.add('active');
+            }
+            
+            // RTL Toggle
+            const rtlToggle = document.getElementById('rtl-toggle');
+            
+            rtlToggle.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                rtlToggle.textContent = '⇄';
+                rtlToggle.classList.add('active');
+            }
+            
+            // Mobile Menu
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const body = document.body;
+            
+            mobileToggle.addEventListener('click', () => {
+                const isOpening = mobileMenu.classList.contains('hidden');
+                
+                if (isOpening) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                    body.classList.add('menu-open');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    body.classList.remove('menu-open');
+                }
+            });
+            
+            // Close mobile menu when clicking on links
+            document.querySelectorAll('#mobile-menu a, #mobile-menu .mobile-dropdown-btn').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (!e.target.closest('.mobile-dropdown-btn')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                        body.classList.remove('menu-open');
+                    }
+                });
+            });
+            
+            // Mobile Dropdown Toggle
+            document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const dropdown = e.target.closest('.mobile-dropdown');
+                    const content = dropdown.querySelector('.mobile-dropdown-content');
+                    const icon = dropdown.querySelector('.fa-chevron-down');
+                    
+                    content.classList.toggle('show');
+                    
+                    if (content.classList.contains('show')) {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(0deg)';
+                        } else {
+                            icon.style.transform = 'rotate(180deg)';
+                        }
+                    } else {
+                        if (document.documentElement.dir === 'rtl') {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0)';
+                        }
+                    }
+                    
+                    // Close other dropdowns
+                    document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
+                        if (otherContent !== content) {
+                            otherContent.classList.remove('show');
+                        }
+                    });
+                    
+                    // Reset other icons
+                    document.querySelectorAll('.mobile-dropdown-btn').forEach(otherButton => {
+                        if (otherButton !== button) {
+                            const otherIcon = otherButton.querySelector('.fa-chevron-down');
+                            if (otherIcon && document.documentElement.dir === 'rtl') {
+                                otherIcon.style.transform = 'rotate(180deg)';
+                            } else if (otherIcon) {
+                                otherIcon.style.transform = 'rotate(0)';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Mobile Theme Toggle
+            const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
+            mobileThemeToggle?.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            });
+            
+            // Mobile RTL Toggle
+            const mobileRtlToggle = document.getElementById('rtl-toggle-mobile');
+            mobileRtlToggle?.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    mobileRtlToggle.textContent = '⇄';
+                    rtlToggle.textContent = '⇄';
+                    mobileRtlToggle.classList.remove('active');
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    mobileRtlToggle.textContent = '⇄';
+                    rtlToggle.textContent = '⇄';
+                    mobileRtlToggle.classList.add('active');
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Search Functionality
+            const searchInput = document.getElementById('blogSearch');
+            const searchButton = document.getElementById('searchButton');
+            const clearSearch = document.getElementById('clearSearch');
+            const searchResults = document.getElementById('searchResults');
+            const searchLoading = document.getElementById('searchLoading');
+            const blogGrid = document.getElementById('blogGrid');
+            const blogPostsContainer = document.getElementById('blogPostsContainer');
+            
+            let searchTimeout;
+            
+            // Highlight text function
+            function highlightText(text, searchTerm) {
+                if (!searchTerm) return text;
+                
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                return text.replace(regex, '<span class="highlight">$1</span>');
+            }
+            
+            // Get category class for search results
+            function getCategoryClass(category) {
+                const categoryMap = {
+                    'wedding': 'tag-wedding',
+                    'corporate': 'tag-corporate',
+                    'marketing': 'tag-marketing',
+                    'tips': 'tag-tips',
+                    'trends': 'tag-trends',
+                    'design': 'tag-wedding',
+                    'sustainability': 'tag-marketing',
+                    'technology': 'tag-tips',
+                    'virtual': 'tag-trends'
+                };
+                
+                return categoryMap[category] || 'tag-tips';
+            }
+            
+            // Search blog posts
+            function searchBlogPosts(searchTerm) {
+                if (!searchTerm.trim()) {
+                    searchResults.classList.remove('active');
+                    return [];
+                }
+                
+                const results = blogPosts.filter(post => {
+                    const searchableText = `${post.title} ${post.excerpt} ${post.author} ${post.category.join(' ')}`.toLowerCase();
+                    return searchableText.includes(searchTerm.toLowerCase());
+                });
+                
+                return results;
+            }
+            
+            // Display search results
+            function displaySearchResults(results, searchTerm) {
+                searchResults.innerHTML = '';
+                
+                if (results.length === 0) {
+                    searchResults.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-search mb-3 text-2xl"></i>
+                            <p>No results found for "${searchTerm}"</p>
+                            <p class="text-sm mt-2">Try different keywords</p>
+                        </div>
+                    `;
+                } else {
+                    results.forEach(post => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        resultItem.innerHTML = `
+                            <img src="${post.image}" alt="${post.title}" class="search-result-image">
+                            <div class="search-result-content">
+                                <div class="search-result-title">${highlightText(post.title, searchTerm)}</div>
+                                <div class="search-result-excerpt">${highlightText(post.excerpt, searchTerm)}</div>
+                                <div class="search-result-meta">
+                                    <span><i class="far fa-user"></i> ${post.author}</span>
+                                    <span><i class="far fa-calendar"></i> ${post.date}</span>
+                                    <span><i class="far fa-clock"></i> ${post.readTime} read</span>
+                                </div>
+                                ${post.category.map(cat => `
+                                    <span class="search-result-category ${getCategoryClass(cat)}">${cat}</span>
+                                `).join('')}
+                            </div>
+                        `;
+                        
+                        resultItem.addEventListener('click', () => {
+                            // In a real app, this would navigate to the full article
+                            alert(`Loading article: "${post.title}"\n\nThis is a demo. In a real application, this would open the full blog post.`);
+                            searchInput.value = '';
+                            searchResults.classList.remove('active');
+                            clearSearch.style.display = 'none';
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.classList.add('active');
+            }
+            
+            // Filter blog posts in main grid
+            function filterBlogPosts(searchTerm) {
+                const blogCards = document.querySelectorAll('.blog-card');
+                
+                blogCards.forEach(card => {
+                    const title = card.querySelector('h4').textContent.toLowerCase();
+                    const excerpt = card.querySelector('p').textContent.toLowerCase();
+                    const author = card.getAttribute('data-author')?.toLowerCase() || '';
+                    const categories = card.getAttribute('data-categories')?.toLowerCase() || '';
+                    
+                    const searchableText = `${title} ${excerpt} ${author} ${categories}`;
+                    
+                    if (searchableText.includes(searchTerm.toLowerCase())) {
+                        card.style.display = 'block';
+                        // Add highlight animation
+                        card.style.animation = 'fadeIn 0.5s ease-out';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show message if no posts match
+                const visibleCards = document.querySelectorAll('.blog-card[style="display: block"]');
+                const latestArticlesTitle = blogPostsContainer.querySelector('h3');
+                
+                if (searchTerm && visibleCards.length === 0) {
+                    if (!document.querySelector('.no-results-message')) {
+                        const noResultsMsg = document.createElement('div');
+                        noResultsMsg.className = 'no-results-message text-center py-12';
+                        noResultsMsg.innerHTML = `
+                            <i class="fas fa-search mb-4 text-3xl text-gray-400"></i>
+                            <h4 class="text-xl font-bold mb-2">No articles found for "${searchTerm}"</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Try different search terms or browse our categories</p>
+                        `;
+                        blogGrid.appendChild(noResultsMsg);
+                    }
+                } else {
+                    const existingMsg = document.querySelector('.no-results-message');
+                    if (existingMsg) {
+                        existingMsg.remove();
+                    }
+                }
+                
+                // Update the "Latest Articles" title
+                if (searchTerm) {
+                    latestArticlesTitle.textContent = `Search Results for "${searchTerm}"`;
+                } else {
+                    latestArticlesTitle.textContent = 'Latest Articles';
+                }
+            }
+            
+            // Perform search
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    // Show loading spinner
+                    searchLoading.classList.add('active');
+                    
+                    // Simulate network delay
+                    setTimeout(() => {
+                        const results = searchBlogPosts(searchTerm);
+                        displaySearchResults(results, searchTerm);
+                        filterBlogPosts(searchTerm);
+                        
+                        // Hide loading spinner
+                        searchLoading.classList.remove('active');
+                        
+                        // Show clear button
+                        clearSearch.style.display = 'block';
+                    }, 300);
+                } else {
+                    searchResults.classList.remove('active');
+                    filterBlogPosts('');
+                    clearSearch.style.display = 'none';
+                }
+            }
+            
+            // Event listeners for search
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimeout);
+                
+                // Show/hide clear button based on input
+                if (searchInput.value.trim()) {
+                    clearSearch.style.display = 'block';
+                } else {
+                    clearSearch.style.display = 'none';
+                    searchResults.classList.remove('active');
+                    filterBlogPosts('');
+                    return;
+                }
+                
+                searchTimeout = setTimeout(performSearch, 300);
+            });
+            
+            searchButton.addEventListener('click', performSearch);
+            
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            clearSearch.addEventListener('click', () => {
+                searchInput.value = '';
+                searchResults.classList.remove('active');
+                filterBlogPosts('');
+                clearSearch.style.display = 'none';
+                searchInput.focus();
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+            
+            // Category filtering
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = item.getAttribute('data-category');
+                    
+                    // Highlight active category
+                    document.querySelectorAll('.category-item').forEach(i => {
+                        i.classList.remove('text-terracotta', 'font-semibold');
+                    });
+                    item.classList.add('text-terracotta', 'font-semibold');
+                    
+                    // Filter posts
+                    const blogCards = document.querySelectorAll('.blog-card');
+                    let hasVisibleCards = false;
+                    
+                    blogCards.forEach(card => {
+                        const categories = card.getAttribute('data-categories');
+                        if (categories && categories.includes(category)) {
+                            card.style.display = 'block';
+                            hasVisibleCards = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // Update title
+                    const latestArticlesTitle = blogPostsContainer.querySelector('h3');
+                    latestArticlesTitle.textContent = `${category.charAt(0).toUpperCase() + category.slice(1)} Articles`;
+                    
+                    // Show message if no posts in category
+                    const existingMsg = document.querySelector('.no-results-message');
+                    if (!hasVisibleCards) {
+                        if (!existingMsg) {
+                            const noResultsMsg = document.createElement('div');
+                            noResultsMsg.className = 'no-results-message text-center py-12';
+                            noResultsMsg.innerHTML = `
+                                <i class="fas fa-folder-open mb-4 text-3xl text-gray-400"></i>
+                                <h4 class="text-xl font-bold mb-2">No articles in "${category}" category yet</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Check back soon or browse other categories</p>
+                            `;
+                            blogGrid.appendChild(noResultsMsg);
+                        }
+                    } else if (existingMsg) {
+                        existingMsg.remove();
+                    }
+                });
+            });
+            
+            // Tag filtering
+            document.querySelectorAll('[data-tag]').forEach(tag => {
+                tag.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tagName = tag.getAttribute('data-tag');
+                    searchInput.value = tagName;
+                    performSearch();
+                });
+            });
+            
+            // Reset filters when clicking "Latest Articles" title
+            const latestArticlesTitle = blogPostsContainer.querySelector('h3');
+            latestArticlesTitle.addEventListener('click', () => {
+                searchInput.value = '';
+                searchResults.classList.remove('active');
+                filterBlogPosts('');
+                clearSearch.style.display = 'none';
+                
+                // Reset category highlights
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.classList.remove('text-terracotta', 'font-semibold');
+                });
+                
+                // Show all blog cards
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    card.style.display = 'block';
+                });
+                
+                // Remove any no-results messages
+                const existingMsg = document.querySelector('.no-results-message');
+                if (existingMsg) {
+                    existingMsg.remove();
+                }
+                
+                // Reset title
+                latestArticlesTitle.textContent = 'Latest Articles';
+            });
+            
+            // Update RTL button text for mobile if RTL is already set
+            if (localStorage.getItem('dir') === 'rtl') {
+                const mobileRtlBtn = document.getElementById('rtl-toggle-mobile');
+                if (mobileRtlBtn) {
+                    mobileRtlBtn.textContent = '⇄';
+                    mobileRtlBtn.classList.add('active');
+                }
+            }
+            
+            // Magnetic button effect
+            document.querySelectorAll('.btn-magnetic').forEach(button => {
+                button.addEventListener('mousemove', (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    button.style.setProperty('--x', `${x}px`);
+                    button.style.setProperty('--y', `${y}px`);
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') !== '#post-detail') {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            window.scrollTo({
+                                top: target.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                            // Close mobile menu if open
+                            mobileMenu.classList.add('hidden');
+                            mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                            body.classList.remove('menu-open');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

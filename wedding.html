@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planning Services | Groww Events</title>
+    <link rel="icon" type="assest/jpeg" href="assest/growwpark_logo.jpg">
+    <meta name="description" content="Complete wedding planning services for your dream celebration. From intimate ceremonies to grand receptions, we make your wedding day perfect.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="wedding planning, wedding services, bridal planning, wedding coordination, marriage ceremony">
+    <meta name="author" content="Groww Events">
+    
+    <!-- Favicon -->
+    <!-- <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>"> -->
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: '#E07A5F',
+                        slate: '#3D405B',
+                        sage: '#81B29A',
+                        cream: '#F4F1DE',
+                        dusk: '#6D6875',
+                        blush: '#F8BBD0',
+                        gold: '#FFD700'
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        'display': ['Syne', 'sans-serif'],
+                        'script': ['Dancing Script', 'cursive']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                        'sparkle': 'sparkle 2s linear infinite'
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        tilt: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        heartbeat: {
+                            '0%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.1)' },
+                            '50%': { transform: 'scale(1)' },
+                            '75%': { transform: 'scale(1.05)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        sparkle: {
+                            '0%': { opacity: '0', transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { opacity: '1' },
+                            '100%': { opacity: '0', transform: 'translateY(-20px) rotate(180deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Styles */
+        body {
+            background: #F9F7F3;
+            color: #2D2D2D;
+        }
+        
+        .dark body {
+            background: #1A1A1A;
+            color: #E5E5E5;
+        }
+        
+        /* Wedding-specific Styles */
+        .wedding-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+            position: relative;
+        }
+        
+        .dark .wedding-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .wedding-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .wedding-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A, #F8BBD0);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .wedding-card:hover::before {
+            opacity: 1;
+        }
+        
+        .wedding-hero {
+            background: linear-gradient(135deg, #F9F7F3 0%, #FFF9FB 50%, #F4F1DE 100%);
+        }
+        
+        .dark .wedding-hero {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D1A1A 50%, #1A2D1A 100%);
+        }
+        
+        .heart-icon {
+            color: #E07A5F;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        .sparkle-1 { animation: sparkle 2s linear infinite; top: 20%; left: 15%; }
+        .sparkle-2 { animation: sparkle 2s linear infinite 0.5s; top: 40%; left: 85%; }
+        .sparkle-3 { animation: sparkle 2s linear infinite 1s; top: 70%; left: 25%; }
+        .sparkle-4 { animation: sparkle 2s linear infinite 1.5s; top: 30%; left: 70%; }
+        
+        .package-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E07A5F, #81B29A);
+        }
+        
+        .package-card.popular {
+            border-color: #E07A5F;
+            transform: scale(1.05);
+        }
+        
+        .package-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: +6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #E07A5F;
+            color: white;
+            padding: 0.25rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .dark .package-card.popular {
+            border-color: #81B29A;
+        }
+        
+        .dark .package-card.popular::before {
+            background: #81B29A;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            background: linear-gradient(135deg, #E07A5F, #F8BBD0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 1.5rem;
+            bottom: -2rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #E07A5F, #81B29A);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .timeline-item.step-1::before { content: '1'; }
+        .timeline-item.step-2::before { content: '2'; }
+        .timeline-item.step-3::before { content: '3'; }
+        .timeline-item.step-4::before { content: '4'; }
+        .timeline-item.step-5::before { content: '5'; }
+        .timeline-item.step-6::before { content: '6'; }
+        
+        [dir="rtl"] .timeline-item {
+            padding-left: 0;
+            padding-right: 2.5rem;
+        }
+        
+        [dir="rtl"] .timeline-item::before {
+            left: auto;
+            right: 0;
+        }
+        
+        [dir="rtl"] .timeline-item::after {
+            left: auto;
+            right: 0.75rem;
+        }
+        
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .checklist li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #81B29A;
+            font-weight: bold;
+        }
+        
+        [dir="rtl"] .checklist li {
+            padding-left: 0;
+            padding-right: 2rem;
+        }
+        
+        [dir="rtl"] .checklist li::before {
+            left: auto;
+            right: 0;
+        }
+        
+        /* Import all the same styles from home page */
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .event-card {
+            background: #262626;
+            border-color: #404040;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(248, 187, 208, 0.05) 0%, transparent 55%);
+        }
+        
+        .dark .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(224, 122, 95, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(129, 178, 154, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(248, 187, 208, 0.08) 0%, transparent 55%);
+        }
+        
+        .btn-magnetic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .btn-magnetic:hover {
+            background: #D1664A;
+            transform: scale(1.05);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #E5E5E5;
+        }
+        
+        .dark .dropdown-menu {
+            background: #262626;
+            border-color: #404040;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #4B5563;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .dark .dropdown-item {
+            color: #D1D5DB;
+        }
+        
+        .dropdown-item:hover {
+            background: #F3F4F6;
+            color: #E07A5F;
+            padding-left: 1.75rem;
+        }
+        
+        .dark .dropdown-item:hover {
+            background: #374151;
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E07A5F, transparent);
+            margin: 4rem 0;
+        }
+        
+        .dark .section-divider {
+            background: linear-gradient(90deg, transparent, #81B29A, transparent);
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #374151;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(224, 122, 95, 0.3);
+        }
+        
+        /* Toggle Buttons */
+        .toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .dark .toggle-btn {
+            background: #374151;
+            color: #9CA3AF;
+        }
+        
+        .toggle-btn.active {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        /* Auth Buttons */
+       .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .auth-btn.login {
+            background: transparent;
+            border-color: #E5E5E5;
+            color: #4B5563;
+        }
+        
+        .dark .auth-btn.login {
+            border-color: #4B5563;
+            color: #D1D5DB;
+        }
+        
+        .auth-btn.signup {
+            background: #E07A5F;
+            color: white;
+        }
+        
+        .auth-btn.signup:hover {
+            background: #D1664A;
+            transform: translateY(-2px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #2D2D2D;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+         /* Modal Scrollbar */
+        .modal-content-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .dark .modal-content-scroll::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb {
+            background: #E07A5F;
+            border-radius: 3px;
+        }
+        
+        .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1664A;
+        }
+        
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .dark #mobile-menu {
+            background: #1A1A1A;
+            border-color: #404040;
+        }
+
+        #mobile-menu:not(.hidden) {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #4B5563;
+            border-bottom: 1px solid #F3F4F6;
+            transition: all 0.2s ease;
+        }
+
+        .dark .mobile-menu-item {
+            color: #D1D5DB;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-menu-item:hover {
+            background-color: #F9FAFB;
+            color: #E07A5F;
+            padding-left: 2rem;
+        }
+
+        .dark .mobile-menu-item:hover {
+            background-color: #374151;
+        }
+
+        [dir="rtl"] .mobile-menu-item:hover {
+            padding-left: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-dropdown-content.show {
+            max-height: 300px;
+        }
+
+        .mobile-dropdown-item {
+            display: block;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.95rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F9FAFB;
+        }
+
+        .dark .mobile-dropdown-item {
+            color: #9CA3AF;
+            border-bottom-color: #374151;
+        }
+
+        .mobile-dropdown-item:hover {
+            color: #E07A5F;
+            background-color: #F9FAFB;
+            padding-left: 3rem;
+        }
+
+        .dark .mobile-dropdown-item:hover {
+            background-color: #374151;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+<i class="fas fa-glass-cheers text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-display font-bold tracking-tight text-slate dark:text-white">Groww</span>
+                        <span class="text-2xl font-display font-bold tracking-tight text-terracotta">Events</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden xl:flex items-center">
+                    <div class="flex items-center gap-2">
+                        <!-- Navigation Items -->
+                        <div class="flex items-center gap-8">
+                            <!-- Home Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Home <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="index.html" class="dropdown-item">
+                                        <i class="mr-2 fas fa-home"></i>
+                                        Home 1
+                                    </a>
+                                    <a href="Home 2.html" class="dropdown-item">
+                                        <i class="mr-2 fas fa-home"></i>
+                                        Home 2
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- About -->
+                            <a href="About.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                About
+                            </a>
+                            
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Services <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Event.html" class="dropdown-item">
+                                        <i class="fas fa-star mr-2"></i>
+                                        Event Planning
+                                    </a>
+                                     <a href="Bday.html" class="dropdown-item">
+                                        <i class="fas fa-cake mr-2"></i>
+                                        Birthday Party
+                                    </a>
+                                    <a href="wedding.html" class="dropdown-item">
+                                        <i class="fas fa-heart mr-2"></i>
+                                        Wedding Services
+                                    </a>
+                                    <a href="Corporate.html" class="dropdown-item">
+                                        <i class="fas fa-building mr-2"></i>
+                                        Corporate Events
+                                    </a>
+                                    <a href="Marketing.html" class="dropdown-item">
+                                        <i class="fas fa-bullhorn mr-2"></i>
+                                        Marketing Events
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Blog -->
+                            <a href="Blog.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Blog
+                            </a>
+                            
+                            <!-- Pricing -->
+                            <a href="Pricing.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Pricing
+                            </a>
+                            
+                            <!-- Contact Us -->
+                            <a href="Contact.html" class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition">
+                                Contact 
+                            </a>
+                            
+                            <!-- Dashboard Dropdown -->
+                            <div class="dropdown">
+                                <button class="nav-item font-medium text-slate dark:text-gray-300 hover:text-terracotta transition flex items-center">
+                                    Dashboard <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="Admin.html" class="dropdown-item">
+                                        <i class="fas fa-user-shield mr-2"></i>
+                                        Admin
+                                    </a>
+                                    <a href="Client.html" class="dropdown-item">
+                                        <i class="fas fa-user mr-2"></i>
+                                        Client
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Auth Buttons -->
+                        <div class="flex items-center gap-3 ml-8">
+                            <a href="Login.html" class="auth-btn login">
+                                Login
+                            </a>
+                            <a href="Signup.html" class="auth-btn signup">
+                                Sign Up
+                            </a>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Compact Theme & Language Toggle -->
+                    <div class="flex gap-2 ml-4">
+                        <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun hidden"></i>
+                        </button>
+                        <button id="rtl-toggle" class="toggle-btn" title="Toggle RTL/LTR">
+                            ⇄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-toggle" class="xl:hidden text-slate dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="xl:hidden hidden">
+                <!-- Home -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn w-full mobile-menu-item flex items-center justify-between">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="index.html" class="mobile-dropdown-item">Home 1</a>
+                        <a href="Home 2.html" class="mobile-dropdown-item">Home 2</a>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <a href="About.html" class="mobile-menu-item">About</a>
+                
+                <!-- Services -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn w-full mobile-menu-item flex items-center justify-between">
+                        <span class="text-terracotta">Services</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Event.html" class="mobile-dropdown-item">Event Planning</a>
+                        <a href="Bday.html" class="mobile-dropdown-item">Birthday Party</a>
+                        <a href="wedding.html" class="mobile-dropdown-item">Wedding Services</a>
+                        <a href="Corporate.html" class="mobile-dropdown-item">Corporate Events</a>
+                        <a href="Marketing.html" class="mobile-dropdown-item">Marketing Events</a>
+                    </div>
+                </div>
+                
+                <!-- Blog -->
+                <a href="Blog.html" class="mobile-menu-item">Blog</a>
+                
+                <!-- Pricing -->
+                <a href="Pricing.html" class="mobile-menu-item">Pricing</a>
+                
+                <!-- Contact Us -->
+                <a href="Contact.html" class="mobile-menu-item">Contact </a>
+                
+                <!-- Dashboard -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-btn w-full mobile-menu-item flex items-center justify-between">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-dropdown-content">
+                        <a href="Admin.html" class="mobile-dropdown-item">Admin</a>
+                        <a href="Client.html" class="mobile-dropdown-item">Client</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 p-6">
+                    <a href="Login.html" 
+                    class="mobile-auth-btn login flex-1 text-center py-3 px-6 rounded-lg border-2 border-white-300 text-white-700 font-medium hover:bg-gray-50 transition-colors duration-200">
+                        Login
+                    </a>
+                    <a href="Signup.html" 
+                    class="mobile-auth-btn signup flex-1 text-center py-3 px-6 rounded-lg bg-[#E07A5F] text-white font-medium hover:bg-[#D16242] transition-colors duration-200">
+                        Sign Up
+                    </a>
+                </div>
+                <!-- Mobile Toggle Buttons -->
+                <div class="flex justify-center gap-3 p-6 border-t border-gray-200 dark:border-gray-800">
+                    <button id="theme-toggle-mobile" class="toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="rtl-toggle-mobile" class="toggle-btn">
+                        ⇄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="wedding-hero pt-32 pb-20 relative overflow-hidden">
+        <!-- Sparkle Effects -->
+        <div class="sparkle sparkle-1"></div>
+        <div class="sparkle sparkle-2"></div>
+        <div class="sparkle sparkle-3"></div>
+        <div class="sparkle sparkle-4"></div>
+        
+        <!-- Floating Elements -->
+        <div class="floating-element absolute top-20 left-10 w-24 h-24 bg-terracotta/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-sage/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute top-40 right-20 w-20 h-20 bg-blush/10 rounded-full blur-xl" style="animation-delay: 2s;"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center px-4 py-2 bg-terracotta/10 dark:bg-terracotta/20 rounded-full mb-6">
+                        <i class="fas fa-heart heart-icon mr-2"></i>
+                        <span class="text-terracotta font-medium">Your Dream Wedding Awaits</span>
+                    </div>
+                    
+                   <h1 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
+    <span class="block">Create Your</span>
+    <span class="text-terracotta">Perfect</span>
+    <span class="block text-slate dark:text-white">Day</span>
+</h1>
+
+
+                    
+                    <p class="text-xl text-dusk dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                        We turn your love story into an unforgettable celebration. From intimate elopements to grand receptions, 
+                        every detail is crafted with love and precision.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                        <a href="#consultation" class="btn-magnetic font-medium px-8 py-4 rounded-lg text-center">
+                            <i class="fas fa-calendar-heart mr-2"></i> Free Wedding Consultation
+                        </a>
+                        <a href="#packages" class="px-8 py-4 border-2 border-slate dark:border-gray-600 rounded-lg font-medium text-center hover:border-terracotta dark:hover:border-sage transition">
+                            <i class="fas fa-gem mr-2"></i> View Wedding Packages
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="text-center p-6 wedding-card">
+                        <div class="text-3xl font-bold text-terracotta mb-2">300+</div>
+                        <div class="text-dusk dark:text-gray-400">Weddings Planned</div>
+                    </div>
+                    <div class="text-center p-6 wedding-card">
+                        <div class="text-3xl font-bold text-terracotta mb-2">99%</div>
+                        <div class="text-dusk dark:text-gray-400">Client Satisfaction</div>
+                    </div>
+                    <div class="text-center p-6 wedding-card">
+                        <div class="text-3xl font-bold text-terracotta mb-2">50+</div>
+                        <div class="text-dusk dark:text-gray-400">Venue Partners</div>
+                    </div>
+                    <div class="text-center p-6 wedding-card">
+                        <div class="text-3xl font-bold text-terracotta mb-2">24/7</div>
+                        <div class="text-dusk dark:text-gray-400">Bridal Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Services -->
+    <section id="wedding-services" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Complete</span>
+                    <span class="text-terracotta">Services</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Comprehensive wedding planning services tailored to your unique love story
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Full Planning -->
+                <div class="wedding-card p-8">
+                    <div class="feature-icon bg-terracotta/10 text-terracotta mb-6">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Full Wedding Planning</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Complete planning from engagement to honeymoon. We handle every detail while you enjoy the journey.
+                    </p>
+                    <ul class="checklist mb-6">
+                        <li>Venue selection & booking</li>
+                        <li>Vendor management</li>
+                        <li>Budget planning</li>
+                        <li>Timeline creation</li>
+                        <li>Design & decor</li>
+                    </ul>
+                    <a href="#consultation" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Partial Planning -->
+                <div class="wedding-card p-8">
+                    <div class="feature-icon bg-sage/10 text-sage mb-6">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Partial Planning</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Perfect for couples who have started planning but need expert guidance to bring it all together.
+                    </p>
+                    <ul class="checklist mb-6">
+                        <li>Vendor coordination</li>
+                        <li>Timeline management</li>
+                        <li>Design refinement</li>
+                        <li>Day-of coordination</li>
+                        <li>Final month support</li>
+                    </ul>
+                    <a href="#consultation" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Day-of Coordination -->
+                <div class="wedding-card p-8">
+                    <div class="feature-icon bg-blush/10 text-blush mb-6">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Day-of Coordination</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Let us execute your vision perfectly on your wedding day while you relax and enjoy every moment.
+                    </p>
+                    <ul class="checklist mb-6">
+                        <li>Vendor management</li>
+                        <li>Timeline execution</li>
+                        <li>Crisis management</li>
+                        <li>Guest coordination</li>
+                        <li>Setup & breakdown</li>
+                    </ul>
+                    <a href="#consultation" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Custom Services -->
+                <div class="wedding-card p-8">
+                    <div class="feature-icon bg-dusk/10 text-dusk mb-6">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Custom Services</h3>
+                    <p class="text-dusk dark:text-gray-400 mb-4">
+                        Need specific help? Choose from our à la carte services to create your perfect planning package.
+                    </p>
+                    <ul class="checklist mb-6">
+                        <li>Venue scouting</li>
+                        <li>Design consultation</li>
+                        <li>Budget planning</li>
+                        <li>Vendor referrals</li>
+                        <li>Rehearsal coordination</li>
+                    </ul>
+                    <a href="#consultation" class="text-terracotta font-medium hover:text-terracotta/80 transition">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- Real Wedding Celebrations -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Real</span>
+                    <span class="text-terracotta"> Celebrations</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    See how we've transformed dream weddings into beautiful realities
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Wedding Celebration Card -->
+                <div class="wedding-card overflow-hidden">
+                    <div class="relative h-80 overflow-hidden">
+                        <img 
+                            src="assest/wed.jpg" 
+                            alt="Elegant Wedding Celebration"
+                            class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                            <span class="text-terracotta font-bold">Featured</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                            <div class="text-white">
+                                <span class="text-sm bg-terracotta px-3 py-1 rounded-full">Sarah & Michael</span>
+                                <h3 class="text-2xl font-bold mt-2">Spring Garden Wedding</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate dark:text-white mb-2">Sophia & James's Celebration</h3>
+                                <div class="flex items-center text-dusk dark:text-gray-400">
+                                    <i class="fas fa-calendar-alt mr-2"></i>
+                                    <span>June 15, 2023</span>
+                                    <i class="fas fa-map-marker-alt ml-4 mr-2"></i>
+                                    <span>Vineyard Estate, Napa Valley</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-3xl font-bold text-terracotta">150</div>
+                                <div class="text-sm text-dusk dark:text-gray-400">Guests</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-dusk dark:text-gray-400 mb-6">
+                            A romantic vineyard wedding featuring elegant floral arrangements, candlelit dinner, 
+                            and a breathtaking sunset ceremony. The celebration blended rustic charm with modern 
+                            sophistication, creating unforgettable memories for the couple and their guests.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-terracotta/10 flex items-center justify-center mr-3">
+                                    <i class="fas fa-ring text-terracotta"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-dusk dark:text-gray-400">Ceremony Style</div>
+                                    <div class="font-medium">Traditional with Modern Twist</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mr-3">
+                                    <i class="fas fa-utensils text-sage"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-dusk dark:text-gray-400">Cuisine</div>
+                                    <div class="font-medium">Farm-to-Table Feast</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blush/10 flex items-center justify-center mr-3">
+                                    <i class="fas fa-music text-blush"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-dusk dark:text-gray-400">Entertainment</div>
+                                    <div class="font-medium">Live Band & DJ</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-dusk/10 flex items-center justify-center mr-3">
+                                    <i class="fas fa-palette text-dusk"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-dusk dark:text-gray-400">Color Theme</div>
+                                    <div class="font-medium">Blush & Gold</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-terracotta/10 text-terracotta rounded-full text-sm">Outdoor Ceremony</span>
+                            <span class="px-3 py-1 bg-sage/10 text-sage rounded-full text-sm">Live Music</span>
+                            <span class="px-3 py-1 bg-blush/10 text-blush rounded-full text-sm">Floral Arch</span>
+                            <span class="px-3 py-1 bg-dusk/10 text-dusk rounded-full text-sm">Candlelit Dinner</span>
+                            <span class="px-3 py-1 bg-terracotta/10 text-terracotta rounded-full text-sm">Sparkler Exit</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between border-t border-gray-200 dark:border-gray-700 pt-6">
+                            <div>
+                                <div class="text-sm text-dusk dark:text-gray-400 mb-1">Planning Package</div>
+                                <div class="font-bold text-slate dark:text-white">Classic Wedding</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-dusk dark:text-gray-400 mb-1">Duration</div>
+                                <div class="font-bold text-slate dark:text-white">12 Months Planning</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card -->
+                <div class="wedding-card p-8 flex flex-col justify-center">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-4 border-terracotta/20">
+                            <img 
+                                src="assest/per.jpg" 
+                                alt="Sophia"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate dark:text-white mb-2">Sophia & James</h3>
+                        <div class="flex justify-center text-gold mb-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="text-2xl font-script text-center text-slate dark:text-white mb-8">
+                        "A day more beautiful than we ever imagined"
+                    </blockquote>
+                    
+                    <div class="text-dusk dark:text-gray-400 mb-8">
+                        <p class="mb-4">
+                            "Working with Groww Events was the best decision we made for our wedding. From our first meeting 
+                            to the final sparkler exit, their team was incredible. They understood our vision perfectly 
+                            and brought it to life in ways we couldn't have imagined."
+                        </p>
+                        <p>
+                            "The attention to detail was remarkable. Every element, from the floral arrangements to the 
+                            timeline execution, was flawless. Our guests are still talking about how perfect everything 
+                            was. We're forever grateful for making our dream wedding a reality."
+                        </p>
+                    </div>
+                    
+                    <div class="mt-auto pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-terracotta">12</div>
+                                <div class="text-sm text-dusk dark:text-gray-400">Vendors Managed</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-terracotta">9</div>
+                                <div class="text-sm text-dusk dark:text-gray-400">Planning Meetings</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-terracotta">2</div>
+                                <div class="text-sm text-dusk dark:text-gray-400">Wedding Planners</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View More Button -->
+            <div class="text-center mt-12">
+                <a href="View.html" class="inline-flex items-center px-8 py-4 border-2 border-terracotta text-terracotta rounded-lg font-medium hover:bg-terracotta hover:text-white transition-colors">
+                    <i class="fas fa-images mr-2"></i>
+                    View More Wedding Celebrations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Timeline -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Your</span>
+                    <span class="text-terracotta"> Timeline</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Our structured approach ensures every detail is perfectly planned and executed
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline Steps -->
+                <div class="space-y-8">
+                    <div class="timeline-item step-1">
+                        <h3 class="text-xl font-bold mb-2">Initial Consultation & Vision</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            We meet to understand your love story, vision, and priorities. This is where we establish your wedding style, budget, and overall direction.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item step-2">
+                        <h3 class="text-xl font-bold mb-2">Venue & Vendor Selection</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            We help you find and book the perfect venue, and curate a dream team of photographers, florists, caterers, and other vendors.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item step-3">
+                        <h3 class="text-xl font-bold mb-2">Design Development</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            Our creative team develops your wedding aesthetic, including color palette, decor, floral arrangements, and all visual elements.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item step-4">
+                        <h3 class="text-xl font-bold mb-2">Detailed Planning</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            We create comprehensive timelines, floor plans, seating charts, and manage all logistics for a seamless experience.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item step-5">
+                        <h3 class="text-xl font-bold mb-2">Rehearsal & Final Prep</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            We conduct the wedding rehearsal, confirm all vendor details, and ensure everyone knows their role for the big day.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item step-6">
+                        <h3 class="text-xl font-bold mb-2">Wedding Day Coordination</h3>
+                        <p class="text-dusk dark:text-gray-400">
+                            On your wedding day, we manage all aspects so you can relax and enjoy every moment of your celebration.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Timeline CTA -->
+                <div class="text-center mt-12">
+                    <a href="#consultation" class="btn-magnetic inline-flex items-center px-8 py-4 rounded-lg text-lg font-medium">
+                        <i class="fas fa-calendar-alt mr-2"></i>
+                        Start Your Dreamday Timeline
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Packages -->
+    <section id="packages" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                    <span class="text-slate dark:text-white">Dreamday</span>
+                    <span class="text-terracotta">Plans</span>
+                </h2>
+                <p class="text-xl text-dusk dark:text-gray-300 max-w-2xl mx-auto">
+                    Choose the perfect package for your dream wedding. All packages include our signature attention to detail.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Intimate Package -->
+                <div class="package-card bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Intimate Celebration</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Perfect for small, elegant weddings</p>
+                        <div class="text-4xl font-bold text-slate dark:text-white mb-2">$2,499<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">Up to 50 guests</p>
+                    </div>
+                    
+                    <ul class="checklist mb-8">
+                        <li>Initial consultation & vision planning</li>
+                        <li>Venue research (3 options)</li>
+                        <li>Vendor recommendations</li>
+                        <li>Timeline creation</li>
+                        <li>Basic design concept</li>
+                        <li>Day-of coordination (6 hours)</li>
+                        <li class="text-gray-400 dark:text-gray-500 line-through">Full vendor management</li>
+                        <li class="text-gray-400 dark:text-gray-500 line-through">Custom design execution</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 border-2 border-sage text-sage rounded-lg font-medium hover:bg-sage hover:text-white transition-colors">
+                        Custom Intimate
+                    </button>
+                </div>
+                
+                <!-- Classic Package -->
+                <div class="package-card popular bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Classic Wedding</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Our most popular package</p>
+                        <div class="text-4xl font-bold text-terracotta mb-2">$4,999<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">Up to 150 guests</p>
+                    </div>
+                    
+                    <ul class="checklist mb-8">
+                        <li>Everything in Intimate</li>
+                        <li>Comprehensive vendor management</li>
+                        <li>Full design concept & execution</li>
+                        <li>Contract review & negotiation</li>
+                        <li>Budget management</li>
+                        <li>Day-of coordination (10 hours)</li>
+                        <li>Two planning assistants</li>
+                        <li>Rehearsal coordination</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 bg-terracotta text-white rounded-lg font-medium hover:bg-terracotta/90 transition-colors">
+                        Choose Classic
+                    </button>
+                </div>
+                
+                <!-- Luxury Package -->
+                <div class="package-card bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Luxury Celebration</h3>
+                        <p class="text-dusk dark:text-gray-400 mb-4">Complete white-glove service</p>
+                        <div class="text-4xl font-bold text-slate dark:text-white mb-2">$8,999<span class="text-lg text-dusk dark:text-gray-400">/event</span></div>
+                        <p class="text-sm text-dusk dark:text-gray-400">150+ guests, custom quote</p>
+                    </div>
+                    
+                    <ul class="checklist mb-8">
+                        <li>Everything in Classic</li>
+                        <li>Dedicated planning team</li>
+                        <li>Custom design & fabrication</li>
+                        <li>Exclusive vendor access</li>
+                        <li>Multi-day coordination</li>
+                        <li>International coordination</li>
+                        <li>Concierge guest services</li>
+                        <li>Post-wedding brunch planning</li>
+                    </ul>
+                    
+                    <button class="w-full py-3 border-2 border-sage text-sage rounded-lg font-medium hover:bg-sage hover:text-white transition-colors">
+                        Custom Quote
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-dusk dark:text-gray-400">
+                    All packages customizable. <a href="#consultation" class="text-terracotta hover:underline">Contact us</a> for a personalized quote.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Consultation Form -->
+    <section id="consultation" class="py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+                        <span class="text-slate dark:text-white">Start Your</span>
+                        <span class="text-terracotta"> Forever Day Journey</span>
+                    </h2>
+                    <p class="text-xl text-dusk dark:text-gray-300">
+                        Schedule your complimentary wedding consultation today
+                    </p>
+                </div>
+                
+                <div class="wedding-card p-8">
+                    <form id="wedding-consultation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Couple's Names *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent" placeholder="Jane & John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Wedding Date *</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Guest Count *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                                    <option value="">Select guest count</option>
+                                    <option value="under-50">Under 50</option>
+                                    <option value="50-100">50 - 100</option>
+                                    <option value="100-150">100 - 150</option>
+                                    <option value="150-200">150 - 200</option>
+                                    <option value="200-plus">200+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Package Interest</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                                    <option value="">Select package</option>
+                                    <option value="intimate">Intimate Celebration</option>
+                                    <option value="classic">Classic Wedding</option>
+                                    <option value="luxury">Luxury Celebration</option>
+                                    <option value="custom">Custom Package</option>
+                                    <option value="undecided">Not sure yet</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Wedding Vision & Style *</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent" placeholder="Tell us about your wedding vision, theme, colors, and any special elements you're dreaming of..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate dark:text-gray-300 mb-2">Estimated Budget Range</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 focus:ring-2 focus:ring-terracotta focus:border-transparent">
+                                <option value="">Select budget range</option>
+                                <option value="under-20k">Under $20,000</option>
+                                <option value="20k-40k">$20,000 - $40,000</option>
+                                <option value="40k-60k">$40,000 - $60,000</option>
+                                <option value="60k-100k">$60,000 - $100,000</option>
+                                <option value="100k-plus">$100,000+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="wedding-checklist" class="w-4 h-4 text-terracotta border-gray-300 rounded focus:ring-terracotta">
+                            <label for="wedding-checklist" class="ml-2 text-sm text-dusk dark:text-gray-400">
+                                Send me the free wedding planning checklist
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-magnetic font-medium py-4 rounded-lg text-lg">
+                            <i class="fas fa-heart mr-2"></i> Schedule Free Consultation
+                        </button>
+                        
+                        <p class="text-sm text-center text-dusk dark:text-gray-400">
+                            We'll contact you within 24 hours to schedule your complimentary 60-minute wedding consultation.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-terracotta rounded flex items-center justify-center">
+                        <i class="fas fa-glass-cheers text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold text-white">Groww</span>
+                            <span class="text-2xl font-display font-bold text-terracotta">Events</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 opacity-80">
+                        Creating unforgettable weddings with love, care, and attention to detail since 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon pinterest">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+                
+               <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-terracotta transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-terracotta transition">About</a></li>
+                        <li><a href="Event.html" class="hover:text-terracotta transition">Events</a></li>
+                        <li><a href="Blog.html" class="hover:text-terracotta transition">Blog</a></li>
+                        <li><a href="Pricing.html" class="hover:text-terracotta transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="hover:text-terracotta transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#process" class="hover:text-terracotta transition">Minimalist Events</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Luxury Weddings</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Corporate Design</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Brand Experiences</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Conference Planning</a></li>
+                        <li><a href="#process" class="hover:text-terracotta transition">Virtual Events</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-terracotta mt-1 mr-3"></i>
+                            <span>123 Wedding Lane, Celebration District, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-terracotta mr-3"></i>
+                            <span>+1 (555) WED-PLAN</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-terracotta mr-3"></i>
+                            <span>weddings@Groww Events.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-terracotta mr-3"></i>
+                            <span>Mon - Sun: 9:00 - 21:00</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                  
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm opacity-75">&copy; 2023 Groww Events Weddings. All rights reserved. Crafted with <i class="fas fa-heart text-terracotta mx-1"></i> for love stories.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-sm hover:text-terracotta transition">Privacy Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Terms of Service</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Cookie Policy</a>
+                        <a href="#" class="text-sm hover:text-terracotta transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission
+            const form = document.getElementById('wedding-consultation-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your wedding inquiry! We will contact you within 24 hours to schedule your free consultation.');
+                form.reset();
+            });
+            
+            // Package selection
+            document.querySelectorAll('.package-card button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const packageName = this.closest('.package-card').querySelector('h3').textContent;
+                    alert(`You've selected ${packageName}! You will be redirected to schedule your consultation.`);
+                    // Scroll to consultation form
+                    document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('.fa-moon');
+            const themeIconSun = themeToggle.querySelector('.fa-sun');
+            
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon.classList.add('hidden');
+                    themeIconSun.classList.remove('hidden');
+                    themeToggle.classList.add('active');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('hidden');
+                    themeIconSun.classList.add('hidden');
+                    themeToggle.classList.remove('active');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+                themeToggle.classList.add('active');
+            }
+            
+            // RTL Toggle
+            const rtlToggle = document.getElementById('rtl-toggle');
+            rtlToggle.addEventListener('click', () => {
+                if (document.documentElement.dir === 'rtl') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.remove('active');
+                    localStorage.setItem('dir', 'ltr');
+                } else {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    rtlToggle.textContent = '⇄';
+                    rtlToggle.classList.add('active');
+                    localStorage.setItem('dir', 'rtl');
+                }
+            });
+            
+            // Check saved RTL
+            if (localStorage.getItem('dir') === 'rtl') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                rtlToggle.textContent = '⇄';
+                rtlToggle.classList.add('active');
+            }
+            
+            // Mobile Menu
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const body = document.body;
+            
+            mobileToggle.addEventListener('click', () => {
+                const isOpening = mobileMenu.classList.contains('hidden');
+                
+                if (isOpening) {
+                    // Open menu
+                    mobileMenu.classList.remove('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                    
+                    // Lock background scrolling
+                    body.classList.add('menu-open');
+                } else {
+                    // Close menu
+                    mobileMenu.classList.add('hidden');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                    
+                    // Unlock background scrolling
+                    body.classList.remove('menu-open');
+                }
+            });
+            
+            // Mobile Dropdown Toggle
+document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+    button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dropdown = e.target.closest('.mobile-dropdown');
+        const content = dropdown.querySelector('.mobile-dropdown-content');
+        const icon = dropdown.querySelector('.fa-chevron-down');
+        
+        // Toggle current dropdown
+        content.classList.toggle('show');
+        
+        // Rotate icon
+        if (content.classList.contains('show')) {
+            if (document.documentElement.dir === 'rtl') {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
+        } else {
+            if (document.documentElement.dir === 'rtl') {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0)';
+            }
+        }
+        
+        // Close other dropdowns - THIS IS THE KEY FUNCTION
+        document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
+            if (otherContent !== content) {
+                otherContent.classList.remove('show');
+            }
+        });
+        
+        // Reset other icons
+        document.querySelectorAll('.mobile-dropdown-btn').forEach(otherButton => {
+            if (otherButton !== button) {
+                const otherIcon = otherButton.querySelector('.fa-chevron-down');
+                if (otherIcon && document.documentElement.dir === 'rtl') {
+                    otherIcon.style.transform = 'rotate(180deg)';
+                } else if (otherIcon) {
+                    otherIcon.style.transform = 'rotate(0)';
+                }
+            }
+        });
+    });
+});
+            // Mobile Theme Toggle
+            const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                    // Update desktop toggle
+                    if (document.documentElement.classList.contains('dark')) {
+                        themeIcon.classList.add('hidden');
+                        themeIconSun.classList.remove('hidden');
+                        themeToggle.classList.add('active');
+                    } else {
+                        themeIcon.classList.remove('hidden');
+                        themeIconSun.classList.add('hidden');
+                        themeToggle.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Mobile RTL Toggle
+            const mobileRtlToggle = document.getElementById('rtl-toggle-mobile');
+            if (mobileRtlToggle) {
+                mobileRtlToggle.addEventListener('click', () => {
+                    if (document.documentElement.dir === 'rtl') {
+                        document.documentElement.dir = 'ltr';
+                        document.documentElement.lang = 'en';
+                        rtlToggle.textContent = '⇄';
+                        rtlToggle.classList.remove('active');
+                        mobileRtlToggle.textContent = '⇄';
+                        mobileRtlToggle.classList.remove('active');
+                        localStorage.setItem('dir', 'ltr');
+                    } else {
+                        document.documentElement.dir = 'rtl';
+                        document.documentElement.lang = 'ar';
+                        rtlToggle.textContent = '⇄';
+                        rtlToggle.classList.add('active');
+                        mobileRtlToggle.textContent = '⇄';
+                        mobileRtlToggle.classList.add('active');
+                        localStorage.setItem('dir', 'rtl');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            mobileToggle.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+                            body.classList.remove('menu-open');
+                        }
+                    }
+                });
+            });
+            
+            // Update RTL button text for mobile if RTL is already set
+            if (localStorage.getItem('dir') === 'rtl') {
+                const mobileRtlBtn = document.getElementById('rtl-toggle-mobile');
+                if (mobileRtlBtn) {
+                    mobileRtlBtn.textContent = '⇄';
+                    mobileRtlBtn.classList.add('active');
+                }
+            }
+            
+            // Create sparkle effects
+            function createSparkles() {
+                const container = document.querySelector('.wedding-hero');
+                for (let i = 0; i < 8; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = `${Math.random() * 100}%`;
+                    sparkle.style.top = `${Math.random() * 100}%`;
+                    sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                    container.appendChild(sparkle);
+                }
+            }
+            
+            createSparkles();
+        });
+    </script>
+</body>
+</html>
